@@ -25,6 +25,20 @@ export interface IfcConversionReport {
     normals: number
   }
   /**
+   * Property sets and quantities carried into node metadata for the writer to
+   * re-emit. `orphanedSets` counts sets whose owner element did not survive
+   * (a merged wall fragment, a deduplicated window), so a loss is visible here
+   * instead of silent.
+   */
+  properties?: {
+    psets: number
+    quantities: number
+    elements: number
+    skippedProperties: number
+    orphanedSets: number
+  }
+
+  /**
    * Elements of an otherwise supported type that were left out entirely: no
    * native converter claimed them and their own mesh had no triangle to keep.
    */
