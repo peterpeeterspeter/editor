@@ -11,10 +11,11 @@ import {
   useDrawnOverrides,
   useScene,
 } from '@pascal-app/core'
+import { useViewer } from '@pascal-app/viewer'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import type { Object3D } from 'three'
-import { resolveFenceLiftElevationForNodes } from './lift'
+import { resolveFenceLiftElevationForNodes, resolveFenceSupportSlabId } from './lift'
 import type { FenceNode } from './schema'
 
 function followsSurfaces(fence: FenceNode): boolean {
@@ -45,6 +46,7 @@ function markFenceAndChildren(id: AnyNodeId) {
 const FenceSystems = () => {
   const outputs = useRef(new Map<AnyNodeId, Object3D | null>())
   const levels = useRef(new Map<AnyNodeId, AnyNodeId>())
+  const scanned = useRef({ registry: -1, geometry: -1, levels: levels.current })
 
   useEffect(() => {
     const initial = useScene.document.retainedView().nodes
@@ -101,7 +103,7 @@ const FenceSystems = () => {
         if (followsSurfaces(fence)) {
           const level = findLevelAncestorId(fence.id as AnyNodeId, currentNodes)
           if (level && changedLevels.has(level as AnyNodeId)) markFenceAndChildren(fence.id)
-        } else if (fence.supportSlabId || fence.supportSurfaceNodeId) {
+        } else if (resolveFenceSupportSlabId(fence) || fence.supportSurfaceNodeId) {
           const previous = previousNodes[fence.id as AnyNodeId] as FenceNode | undefined
           if (
             previous?.supportSurfaceNodeId !== fence.supportSurfaceNodeId ||
@@ -140,6 +142,12 @@ const FenceSystems = () => {
   }, [])
 
   useFrame(() => {
+    const registry = sceneRegistry.revision
+    const geometry = useViewer.getState().geometryRevision
+    const last = scanned.current
+    if (last.registry === registry && last.geometry === geometry && last.levels === levels.current)
+      return
+    scanned.current = { registry, geometry, levels: levels.current }
     if (!levels.current.size) {
       outputs.current.clear()
       return

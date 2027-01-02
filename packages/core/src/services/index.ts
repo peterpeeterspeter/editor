@@ -112,11 +112,15 @@ export {
 } from './roof-bearing'
 export {
   coveredStoreyId,
+  holdsSomething as levelHoldsSomething,
   isRoofGeometry,
   isRoofLevel,
   isStoreyContent,
   liftRoofLevels,
   planRoofLevel,
+  type RoofHostFootprint,
+  type RoofHostRefusal,
+  type RoofLevelPlacement,
   type RoofLevelPlan,
   roofLevelAbove,
   roofLevelOrderBreach,

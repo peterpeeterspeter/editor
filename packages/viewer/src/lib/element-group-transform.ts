@@ -50,7 +50,7 @@ export function shownIds(): string[] {
   const { overrides } = useDrawnOverrides.getState()
   return [...new Set([...overrides.keys(), ...Object.keys(transforms), ...Object.keys(added)])]
 }
-export function liveFrameNodes() {
+export function liveFrameNodes(): Record<AnyNodeId, AnyNode> {
   const nodes = useScene.document.retainedView().nodes
   const overrides = useDrawnOverrides.getState().overrides
   const terrain = useDrawnTerrain.getState()
@@ -175,6 +175,8 @@ export function documentMatrix(
 }
 
 export function applyElementGroupTransform(group: Group, id: AnyNodeId, support?: DocumentSupport) {
+  // A group outlives its node by a commit: it stays where it was instead of jumping to the origin.
+  if (!liveFrameNodes()[id]) return
   documentMatrix(id, true, true, true, support).decompose(
     group.position,
     group.quaternion,

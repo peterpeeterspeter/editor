@@ -5,6 +5,7 @@ import {
   getLibraryMaterialsVersion,
   getOpeningWallPlacement,
   getWallThickness,
+  isCircularOpening,
   isNativeWall,
   resolveOpeningFrameDepth,
   scriptedSize,
@@ -20,7 +21,10 @@ import { registerMaterialCacheCleanup } from '../../lib/materials'
 import { type PlainGeometryAppearance, plainGeometryToObject3D } from '../../lib/plain-geometry'
 import { settleScriptedOpening } from '../../lib/scripted-opening'
 import useViewer from '../../store/use-viewer'
-import { getOpeningCutoutProxyDepth } from '../wall/opening-cutout-geometry'
+import {
+  buildOpeningCutoutGeometry,
+  getOpeningCutoutProxyDepth,
+} from '../wall/opening-cutout-geometry'
 import { FUSED_CORNER_SIDE } from './corner-frame'
 import { poseWindowMovingParts, poseWindowShutters, SWUNG_SASH_NAMES } from './window-pose'
 import {
@@ -172,6 +176,8 @@ export function updateWindowMesh(
     mesh.userData.__windowHitboxKey = hitboxKey
   }
   mesh.material = hitboxMaterial
+  mesh.castShadow = mesh.receiveShadow = false
+  mesh.userData.shadowBoundsSource = false
 
   // Sync transform from node (React may lag behind the system by a frame during drag)
   const placement =
@@ -270,14 +276,17 @@ function syncWindowCutout(node: WindowNode, mesh: THREE.Mesh, wallThickness: num
   if (!cutout) {
     cutout = new THREE.Mesh()
     cutout.name = 'cutout'
+    cutout.userData.shadowBoundsSource = false
     mesh.add(cutout)
   }
   const depth = getOpeningCutoutProxyDepth(wallThickness)
-  const rectOnly = isRectangleOnlyWindowType(node)
+  const round = isCircularOpening(node)
+  const rectOnly = !round && isRectangleOnlyWindowType(node)
   const cutoutKey = JSON.stringify([
     node.width,
     node.height,
     depth,
+    round,
     rectOnly ? 'rectangle' : node.openingShape,
     node.archHeight ?? null,
     node.openingRadiusMode ?? null,
@@ -286,7 +295,19 @@ function syncWindowCutout(node: WindowNode, mesh: THREE.Mesh, wallThickness: num
   ])
   if (cutout.userData.__windowCutoutKey !== cutoutKey) {
     cutout.geometry.dispose()
-    if (rectOnly) {
+    if (round) {
+      cutout.geometry = buildOpeningCutoutGeometry(
+        node,
+        {
+          left: -node.width / 2,
+          right: node.width / 2,
+          bottom: -node.height / 2,
+          top: node.height / 2,
+        },
+        depth,
+        0,
+      )
+    } else if (rectOnly) {
       cutout.geometry = new THREE.BoxGeometry(node.width, node.height, depth)
     } else if (node.openingShape === 'arch') {
       cutout.geometry = new THREE.ExtrudeGeometry(

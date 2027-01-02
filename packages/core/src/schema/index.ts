@@ -89,18 +89,26 @@ export {
   GEOMETRY_SCRIPT_MAX_BYTES,
   GEOMETRY_SCRIPT_MIME_TYPES,
   GeometryArtifactManifest,
+  GeometryEmbeddedTextureStats,
   GeometryScriptLanguage,
   GeometryScriptMount,
   GeometryScriptParamSpec,
   GeometryScriptParamValue,
   GeometryScriptSource,
   GeometryShape,
+  GeometryUvReport,
   isGeometryScriptMimeType,
   LightGlow,
   LightSpot,
+  ManifestLodsV1,
+  storedVisualCosts,
+  TierCost,
+  VisualTier,
 } from './geometry-source'
 export * from './intent'
 export type {
+  MaterialManifest,
+  MaterialManifestRegion,
   MaterialMapProperties,
   MaterialMaps,
   MaterialPresetPayload,
@@ -110,6 +118,9 @@ export type {
 // Material
 export {
   DEFAULT_MATERIALS,
+  MaterialClass,
+  MaterialManifestRegionSchema,
+  MaterialManifestSchema,
   MaterialMapPropertiesSchema,
   MaterialMapsSchema,
   MaterialPreset,
@@ -155,7 +166,15 @@ export {
   CabinetTopFinishSchema,
 } from './nodes/cabinet'
 export { CeilingNode } from './nodes/ceiling'
-export { ChimneyMaterialRole, ChimneyNode } from './nodes/chimney'
+export {
+  CEILING_FRAME_STYLES,
+  CEILING_MEDALLION_STYLES,
+  CeilingFrameConfig,
+  CeilingFrameStyle,
+  CeilingMedallionConfig,
+  CeilingMedallionStyle,
+} from './nodes/ceiling-ornament'
+export { CHIMNEY_DEFAULT_MATERIAL, ChimneyMaterialRole, ChimneyNode } from './nodes/chimney'
 export {
   COLUMN_PRESETS,
   ColumnBaseStyle,
@@ -324,6 +343,8 @@ export type {
   SliderControl,
   TemperatureControl,
   ToggleControl,
+  TransversalHost,
+  TransversalKind,
 } from './nodes/item'
 export {
   getScaledDimensions,
@@ -331,8 +352,10 @@ export {
   isLowProfileItemSurface,
   isRecessed,
   LOW_PROFILE_ITEM_SURFACE_MAX_HEIGHT,
+  TRANSVERSAL_HOSTS,
+  TRANSVERSAL_KINDS,
 } from './nodes/item'
-export { LAWN_LIMITS, LawnFlower, LawnNode, LawnStroke } from './nodes/lawn'
+export { LAWN_LIMITS, LAWN_TINT, LawnFlower, LawnNode, LawnStroke } from './nodes/lawn'
 export {
   LeanToCanopyForm,
   LeanToConnectionMode,
@@ -341,7 +364,7 @@ export {
   LeanToResizeLock,
   LeanToRoofEdge,
 } from './nodes/lean-to-extension'
-export { LevelNode } from './nodes/level'
+export { LevelInstanceOf, LevelNode } from './nodes/level'
 export { LinesetNode } from './nodes/lineset'
 export { LiquidLineNode } from './nodes/liquid-line'
 export {
@@ -399,6 +422,13 @@ export { RobotDescriptionRef, RobotNode } from './nodes/robot'
 export { ROCK_LIMITS, RockNode } from './nodes/rock'
 export type { RoofSupport, RoofSurfaceMaterialRole, RoofSurfaceMaterialSpec } from './nodes/roof'
 export { getEffectiveRoofSurfaceMaterial, RoofNode } from './nodes/roof'
+export { RoofCovering } from './nodes/roof-covering'
+export {
+  buildRoofElementNode,
+  type RoofElementNode,
+  type RoofElementOptions,
+} from './nodes/roof-element'
+export { ROOF_ELEMENT_KINDS, type RoofElementKind } from './nodes/roof-element-kinds'
 export {
   clipGlazedRoofPolygon,
   DEFAULT_ROOF_GLAZING,
@@ -505,7 +535,25 @@ export {
 } from './nodes/scan'
 export { SeparatorNode } from './nodes/separator'
 export { ShelfNode } from './nodes/shelf'
-export { SiteDossier, SiteNode } from './nodes/site'
+export {
+  ENVIRONMENT_BIOMES,
+  type EnvironmentBiome,
+  SHORE_DIRECTIONS,
+  SHORE_STYLES,
+  type ShoreDirection,
+  type ShoreStyle,
+  SiteDossier,
+  SiteEnvironment,
+  SiteNode,
+  SiteSurroundDem,
+  SiteSurroundingBuilding,
+  SiteWater,
+  SiteWaterBody,
+  SURROUND_PROFILES,
+  type SurroundProfile,
+  WATER_EXTENTS,
+  type WaterExtent,
+} from './nodes/site'
 export {
   migrateSiteMetadata,
   SiteAddress,
@@ -601,6 +649,7 @@ export {
   WallTopProfilePoint,
   WallTreatmentSide,
   WallTrimProfile,
+  WallTrimSpan,
   wallDraftFields,
 } from './nodes/wall'
 export {

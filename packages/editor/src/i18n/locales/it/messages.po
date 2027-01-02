@@ -3598,6 +3598,14 @@ msgstr "Qualità: bassa"
 msgid "editor.commands.qualityMedium"
 msgstr "Qualità: media"
 
+# Source-Hash: c4dfe39df6fb5feb
+# Review: required
+# English: "Quality: Ultra"
+#: packages/editor/src/components/ui/command-palette/editor-commands.tsx
+#, fuzzy
+msgid "editor.commands.qualityUltra"
+msgstr "Qualità: Ultra"
+
 # Source-Hash: 34b7ca7ff46c44a9
 # Review: required
 # AI-Provider: claude-code
@@ -3748,6 +3756,344 @@ msgstr "Passa su una stanza per l'anteprima del suo perimetro, poi clicca per po
 msgid "editor.drawing.pointLimit"
 msgstr "Raggiunto il limite di 64 punti. Completa la forma o rimuovi un punto."
 
+# Source-Hash: 70f8eb319a09abd1
+# Review: required
+# English: "Feature wall"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.accent"
+msgstr "Parete d’accento"
+
+# Source-Hash: afcc2dbfb01b5e3f
+# Review: required
+# English: "Add layer"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.add"
+msgstr "Aggiungi strato"
+
+# Source-Hash: 95309dea75b11de5
+# Review: required
+# English: "No selection means all room walls; feature walls require a selection."
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.allWalls"
+msgstr "Senza selezione si applica a tutte le pareti della stanza. Per le pareti d’accento è necessaria una selezione."
+
+# Source-Hash: 41305e4ff35d38b3
+# Review: required
+# English: "Along cabinet run"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.alongRun"
+msgstr "Lungo la fila di mobili"
+
+# Source-Hash: 1fb20983290d7a6f
+# Review: required
+# English: "Room dressing applied."
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.applied"
+msgstr "Finitura della stanza applicata."
+
+# Source-Hash: 417cf9c08b0b8d6c
+# Review: required
+# English: "Apply"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.apply"
+msgstr "Applica"
+
+# Source-Hash: 36bb7c2a6edcd792
+# Review: required
+# English: "Around fixtures"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.around"
+msgstr "Attorno agli elementi fissi"
+
+# Source-Hash: aae6cc2a23aeb0e1
+# Review: required
+# English: "ceiling"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.ceiling"
+msgstr "soffitto"
+
+# Source-Hash: 32d0bfee628c42a5
+# Review: required
+# English: "Chair rail"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.chairRail"
+msgstr "Modanatura parasedia"
+
+# Source-Hash: 42c592c36ce5b481
+# Review: required
+# English: "Choose a base run"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.chooseRun"
+msgstr "Scegli una fila di mobili base"
+
+# Source-Hash: 49643244a196a45d
+# Review: required
+# English: "Crown"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.crown"
+msgstr "Cornice a soffitto"
+
+# Source-Hash: 99ac4d03c3061f3a
+# Review: required
+# English: "Depth"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.depth"
+msgstr "Profondità"
+
+# Source-Hash: a06a50e63f0c240e
+# Review: required
+# English: "Move down"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.down"
+msgstr "Sposta in basso"
+
+# Source-Hash: 2c4e1ee5b5ddee36
+# Review: required
+# English: "Existing or default"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.existing"
+msgstr "Esistente o predefinito"
+
+# Source-Hash: 29fb2ac4894d511b
+# Review: required
+# English: "The room could not be dressed. No changes were applied."
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.failed"
+msgstr "Impossibile rifinire la stanza. Nessuna modifica applicata."
+
+# Source-Hash: b3907da0ad234f10
+# Review: required
+# English: "Finish"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.finish"
+msgstr "Finitura"
+
+# Source-Hash: 6a842dc873ae0b7b
+# Review: required
+# English: "library:… / scene:… / #rrggbb"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.finishPlaceholder"
+msgstr "library:… / scene:… / #rrggbb"
+
+# Source-Hash: 702140636ff3977a
+# Review: required
+# English: "From"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.from"
+msgstr "Da"
+
+# Source-Hash: 131bac2467f4fdf6
+# Review: required
+# English: "Full height"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.full"
+msgstr "Tutta altezza"
+
+# Source-Hash: 646ef0fbcbc58edf
+# Review: required
+# English: "Height"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.height"
+msgstr "Altezza"
+
+# Source-Hash: fc318493e95f53dc
+# Review: required
+# English: "Layer type"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.kind"
+msgstr "Tipo di strato"
+
+# Source-Hash: 8d484577c8370d12
+# Review: required
+# English: "Layer {number}"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.layer"
+msgstr "Strato {number}"
+
+# Source-Hash: ac333c71ced986e1
+# Review: required
+# English: "Margin"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.margin"
+msgstr "Margine"
+
+# Source-Hash: 0f0e13abf9b2bb67
+# Review: required
+# English: "Offset"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.offset"
+msgstr "Scostamento"
+
+# Source-Hash: b3be684ac62fbf53
+# Review: required
+# English: "Placement"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.placement"
+msgstr "Posizionamento"
+
+# Source-Hash: 20226b68d5467072
+# Review: required
+# English: "Preview"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.preview"
+msgstr "Anteprima"
+
+# Source-Hash: 4d29461a2bbbde99
+# Review: required
+# English: "Preview only — nothing changed."
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.previewOnly"
+msgstr "Solo anteprima. Nessuna modifica."
+
+# Source-Hash: 96ad4bd0f7baa40e
+# Review: required
+# English: "Profile"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.profile"
+msgstr "Profilo"
+
+# Source-Hash: 9f0722e1b1299f59
+# Review: required
+# English: "{count} of 8 face regions"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.regionCount"
+msgstr "{count} su 8 regioni della faccia"
+
+# Source-Hash: 19e68acf5a0b92e9
+# Review: required
+# English: "Along {start}–{end}; height {bottom}–{top}"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.regionExtent"
+msgstr "Lungo {start}–{end}; altezza {bottom}–{top}"
+
+# Source-Hash: ca36e9fd7fba1fce
+# Review: required
+# English: "Remove layer"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.remove"
+msgstr "Rimuovi strato"
+
+# Source-Hash: f486903f4e3a0412
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Apply replaces this room’s previous dressing regions, not hand paint. An empty stack removes those regions; trims stay. Results are in metres."
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.replaces"
+msgstr "Applica sostituisce le zone di rivestimento precedenti di questa stanza, non la pittura fatta a mano. Una pila vuota rimuove quelle zone; le modanature restano. I risultati sono in metri."
+
+# Source-Hash: 58327a6cea2d37de
+# Review: required
+# English: "Selected walls"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.selectedWalls"
+msgstr "Pareti selezionate"
+
+# Source-Hash: d9d55c5883a53789
+# Review: required
+# English: "Skirting"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.skirting"
+msgstr "Battiscopa"
+
+# Source-Hash: 6cf2493608aab3fb
+# Review: required
+# English: "Splashback"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.splashback"
+msgstr "Paraspruzzi"
+
+# Source-Hash: 590dc223596c70b5
+# Review: required
+# English: "Tiles"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.tiles"
+msgstr "Piastrelle"
+
+# Source-Hash: de8b1eec4e822619
+# Review: required
+# English: "Dress room"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.title"
+msgstr "Rifinisci la stanza"
+
+# Source-Hash: b3214a20e45a7aed
+# Review: required
+# English: "To"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.to"
+msgstr "A"
+
+# Source-Hash: d49ea60a2312df2f
+# Review: required
+# English: "Move up"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.up"
+msgstr "Sposta in alto"
+
+# Source-Hash: 7bf994f4d164e33a
+# Review: required
+# English: "Wainscot"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.wainscot"
+msgstr "Boiserie"
+
+# Source-Hash: ae801874723635b1
+# Review: required
+# English: "wall end"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.wallEnd"
+msgstr "estremità della parete"
+
+# Source-Hash: aac9a732d2159ccc
+# Review: required
+# English: "Walls"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.walls"
+msgstr "Pareti"
+
 # Source-Hash: aeac665749d3101d
 # Review: required
 # AI-Provider: claude-code
@@ -3862,6 +4208,16 @@ msgstr "Aggiungi piano sotto"
 msgid "editor.floatingLevelSelector.cancel"
 msgstr "Annulla"
 
+# Source-Hash: b0ff64588b6b9c82
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Collapse levels"
+#: packages/editor/src/components/ui/floating-level-selector.tsx
+#, fuzzy
+msgid "editor.floatingLevelSelector.collapse"
+msgstr "Comprimi i piani"
+
 # Source-Hash: b26de372b4b0eaac
 # Review: required
 # AI-Provider: claude-code
@@ -3929,6 +4285,46 @@ msgstr "Duplica con opzioni..."
 msgid "editor.floatingLevelSelector.exitUnitFocus"
 msgstr "Esci dal focus dell'unità"
 
+# Source-Hash: 703108faee5ce7ee
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Expand levels"
+#: packages/editor/src/components/ui/floating-level-selector.tsx
+#, fuzzy
+msgid "editor.floatingLevelSelector.expand"
+msgstr "Espandi i piani"
+
+# Source-Hash: f1829743b5ad041b
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Filter floors…"
+#: packages/editor/src/components/ui/floating-level-selector.tsx
+#, fuzzy
+msgid "editor.floatingLevelSelector.filter"
+msgstr "Filtra i piani…"
+
+# Source-Hash: 0986db7d521aaf55
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Floor above"
+#: packages/editor/src/components/ui/floating-level-selector.tsx
+#, fuzzy
+msgid "editor.floatingLevelSelector.floorAbove"
+msgstr "Piano superiore"
+
+# Source-Hash: d7bf65263d62bc3b
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Floor below"
+#: packages/editor/src/components/ui/floating-level-selector.tsx
+#, fuzzy
+msgid "editor.floatingLevelSelector.floorBelow"
+msgstr "Piano inferiore"
+
 # Source-Hash: a88c3f8bed58b4fa
 # Review: required
 # AI-Provider: claude-code
@@ -3995,6 +4391,26 @@ msgstr "Inserisci piano qui"
 #, fuzzy
 msgid "editor.floatingLevelSelector.levelHeight"
 msgstr "Altezza del piano"
+
+# Source-Hash: cc3d601d59e2e26c
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Levels"
+#: packages/editor/src/components/ui/floating-level-selector.tsx
+#, fuzzy
+msgid "editor.floatingLevelSelector.levels"
+msgstr "Piani"
+
+# Source-Hash: af2f786461605ae6
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "No matching floors"
+#: packages/editor/src/components/ui/floating-level-selector.tsx
+#, fuzzy
+msgid "editor.floatingLevelSelector.noMatches"
+msgstr "Nessun piano corrispondente"
 
 # Source-Hash: 91af436e81bb0875
 # Review: required
@@ -6467,6 +6883,14 @@ msgstr "Pinnacolo"
 #, fuzzy
 msgid "editor.inspector.field.fittingType.18mz17s"
 msgstr "Tipo di raccordo"
+
+# Source-Hash: 30677371ae61ba12
+# Review: required
+# English: "Flashing"
+#: packages/nodes/src/i18n/definition-messages.ts
+#, fuzzy
+msgid "editor.inspector.field.flashing.1y1nk7r"
+msgstr "Scossalina"
 
 # Source-Hash: 3c1aec5e6fb180cf
 # Review: required
@@ -10108,6 +10532,14 @@ msgstr "Basamento in cemento"
 msgid "editor.inspector.option.condenser.a74nps"
 msgstr "Condensatore"
 
+# Source-Hash: 3241ecabee8221a1
+# Review: required
+# English: "Conical"
+#: packages/nodes/src/i18n/definition-messages.ts
+#, fuzzy
+msgid "editor.inspector.option.conical.1d9dreq"
+msgstr "Conica"
+
 # Source-Hash: 81318a19591adf07
 # Review: required
 # AI-Provider: claude-code
@@ -10197,6 +10629,16 @@ msgstr "Curvo"
 #, fuzzy
 msgid "editor.inspector.option.cylinder.eol6vj"
 msgstr "Cilindro"
+
+# Source-Hash: 0b56aec680e60761
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Cypress"
+#: packages/nodes/src/i18n/definition-messages.ts
+#, fuzzy
+msgid "editor.inspector.option.cypress.1roy60g"
+msgstr "Cipresso"
 
 # Source-Hash: 53f224e2828d5ab7
 # Review: required
@@ -10818,6 +11260,16 @@ msgstr "Nessuno"
 msgid "editor.inspector.option.oak.30bb4i"
 msgstr "Quercia"
 
+# Source-Hash: 9ad4e02255dfd3b8
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Olive"
+#: packages/nodes/src/i18n/definition-messages.ts
+#, fuzzy
+msgid "editor.inspector.option.olive.4du25o"
+msgstr "Olivo"
+
 # Source-Hash: 7b6e4a6b86ba5112
 # Review: required
 # AI-Provider: claude-code
@@ -10857,6 +11309,16 @@ msgstr "Scaffale aperto"
 #, fuzzy
 msgid "editor.inspector.option.oval.1jiqzxx"
 msgstr "Ovale"
+
+# Source-Hash: e13b23a5792ab324
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Palm"
+#: packages/nodes/src/i18n/definition-messages.ts
+#, fuzzy
+msgid "editor.inspector.option.palm.1un0tn1"
+msgstr "Palma"
 
 # Source-Hash: 9c7957ed641f6c33
 # Review: required
@@ -11587,6 +12049,16 @@ msgstr "Superiore"
 #, fuzzy
 msgid "editor.inspector.option.transition.1rziz9e"
 msgstr "Transizione"
+
+# Source-Hash: 1ed4ad7745acaa36
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Umbrella"
+#: packages/nodes/src/i18n/definition-messages.ts
+#, fuzzy
+msgid "editor.inspector.option.umbrella.1uf4xl1"
+msgstr "Ombrello"
 
 # Source-Hash: 798f6822fbf3a89a
 # Review: required
@@ -18134,6 +18606,26 @@ msgstr "{diameter}\" VTR"
 msgid "editor.riserDiagramPanel.waste"
 msgstr "Scarico"
 
+# Source-Hash: 1279b8a97d771d90
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "A roof needs a storey in a building, so nothing was changed."
+#: packages/editor/src/lib/roof-refusal.ts
+#, fuzzy
+msgid "editor.roof.refusedNoBuilding"
+msgstr "Un tetto ha bisogno di un piano in un edificio, quindi non è stato modificato nulla."
+
+# Source-Hash: 92b507a1767633cf
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "A storey above is in the way of this roof, so nothing was changed."
+#: packages/editor/src/lib/roof-refusal.ts
+#, fuzzy
+msgid "editor.roof.refusedStoreyAbove"
+msgstr "Un piano superiore ostacola questo tetto, quindi non è stato modificato nulla."
+
 # Source-Hash: 0f8d128255bf4afa
 # Review: required
 # AI-Provider: claude-code
@@ -18243,6 +18735,56 @@ msgstr "Pavimento"
 #, fuzzy
 msgid "editor.roomHandles.typeASizeToMoveThe"
 msgstr "Scrivi una misura per spostare il muro"
+
+# Source-Hash: 3e34ae481590865f
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Exit (/)"
+#: packages/editor/src/components/editor/room-isolation-hud.tsx
+#, fuzzy
+msgid "editor.roomIsolation.exit"
+msgstr "Esci (/)"
+
+# Source-Hash: bc4fbf9a847bec30
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Exit isolation for {roomName}"
+#: packages/editor/src/components/editor/room-isolation-hud.tsx
+#, fuzzy
+msgid "editor.roomIsolation.exitFor"
+msgstr "Esci dall’isolamento di {roomName}"
+
+# Source-Hash: 7f9582f1bebfc048
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Exit room isolation (/ or Esc)"
+#: packages/editor/src/components/editor/room-isolation-hud.tsx
+#, fuzzy
+msgid "editor.roomIsolation.exitHint"
+msgstr "Esci dall’isolamento della stanza (/ o Esc)"
+
+# Source-Hash: 8dd3fc45168937ae
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Isolated"
+#: packages/editor/src/components/editor/room-isolation-hud.tsx
+#, fuzzy
+msgid "editor.roomIsolation.isolated"
+msgstr "Isolata"
+
+# Source-Hash: 612dcd5bf06a79c4
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Room"
+#: packages/editor/src/components/editor/room-isolation-hud.tsx
+#, fuzzy
+msgid "editor.roomIsolation.unnamed"
+msgstr "Stanza"
 
 # Source-Hash: 612dcd5bf06a79c4
 # Review: required
@@ -25546,6 +26088,16 @@ msgstr "+ Aggiungi segmento"
 msgid "node.door.panel.barHeight"
 msgstr "Altezza barra"
 
+# Source-Hash: 5211341ed18f33f6
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Center"
+#: packages/nodes/src/door/handle-place.ts
+#, fuzzy
+msgid "node.door.panel.center"
+msgstr "Centro"
+
 # Source-Hash: 19043b52dbe171a3
 # Review: required
 # AI-Provider: claude-code
@@ -25681,7 +26233,7 @@ msgstr "Inverti lato"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Floor guide"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.floorGuide"
 msgstr "Guida a pavimento"
@@ -25691,7 +26243,7 @@ msgstr "Guida a pavimento"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "None"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.floorGuideNone"
 msgstr "Nessuna"
@@ -25701,7 +26253,7 @@ msgstr "Nessuna"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Pins"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.floorGuidePins"
 msgstr "Perni"
@@ -25711,10 +26263,20 @@ msgstr "Perni"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Track"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.floorGuideTrack"
 msgstr "Binario"
+
+# Source-Hash: 95cf98ae970df6a9
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Free edge"
+#: packages/nodes/src/door/handle-place.ts
+#, fuzzy
+msgid "node.door.panel.freeEdge"
+msgstr "Bordo libero"
 
 # Source-Hash: 53aa825a4737190a
 # Review: required
@@ -25785,6 +26347,16 @@ msgstr "Leva curva"
 #, fuzzy
 msgid "node.door.panel.handlePlate"
 msgstr "Placca"
+
+# Source-Hash: 32c9f50bfbcd384f
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Handle side"
+#: packages/nodes/src/door/handle-place.ts
+#, fuzzy
+msgid "node.door.panel.handleSide"
+msgstr "Lato della maniglia"
 
 # Source-Hash: 1a79a485d91f3f28
 # Review: required
@@ -25901,7 +26473,7 @@ msgstr "Luce laterale sinistra"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Mounting"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.mounting"
 msgstr "Posa"
@@ -25911,7 +26483,7 @@ msgstr "Posa"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "On the face"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.mountingFace"
 msgstr "Sulla parete"
@@ -25921,7 +26493,7 @@ msgstr "Sulla parete"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Offset from wall"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.mountingOffset"
 msgstr "Distanza dal muro"
@@ -25931,7 +26503,7 @@ msgstr "Distanza dal muro"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Overlap"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.mountingOverlap"
 msgstr "Sormonto"
@@ -25941,7 +26513,7 @@ msgstr "Sormonto"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "In the reveal"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.mountingReveal"
 msgstr "In luce"
@@ -25971,7 +26543,7 @@ msgstr "Apertura"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Operator"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.operator"
 msgstr "Automazione"
@@ -25981,7 +26553,7 @@ msgstr "Automazione"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Exposed"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.operatorExposed"
 msgstr "A vista"
@@ -25991,7 +26563,7 @@ msgstr "A vista"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Flush"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.operatorFlush"
 msgstr "Integrata"
@@ -26001,7 +26573,7 @@ msgstr "Integrata"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Operator height"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.operatorHeight"
 msgstr "Altezza del cassonetto"
@@ -26011,7 +26583,7 @@ msgstr "Altezza del cassonetto"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Hidden"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.operatorHidden"
 msgstr "Nascosta"
@@ -26021,7 +26593,7 @@ msgstr "Nascosta"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "None"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.operatorNone"
 msgstr "Nessuna"
@@ -26725,6 +27297,46 @@ msgstr "Finestre ({length})"
 #, fuzzy
 msgid "node.dormer.panelWindowsSection.windowSummary"
 msgstr "{face, select, back {Retro} left {Sinistra} right {Destra} other {Fronte}} · {width} × {height} m"
+
+# Source-Hash: e3902c1f87e1763c
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "A dormer needs a pitched roof under it."
+#: packages/nodes/src/dormer/placement.ts
+#, fuzzy
+msgid "node.dormer.placement.flat"
+msgstr "Un abbaino richiede un tetto a falda."
+
+# Source-Hash: 43008995fea2419c
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "A dormer does not fit on this roof."
+#: packages/nodes/src/dormer/placement.ts
+#, fuzzy
+msgid "node.dormer.placement.noFit"
+msgstr "Un abbaino non entra in questo tetto."
+
+# Source-Hash: 91c83819d6a5c06b
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Another dormer is in the way."
+#: packages/nodes/src/dormer/placement.ts
+#, fuzzy
+msgid "node.dormer.placement.overlap"
+msgstr "Un altro abbaino è d’ostacolo."
+
+# Source-Hash: c4f71e1dfe28743e
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "The dormer would run past this slope of the roof."
+#: packages/nodes/src/dormer/placement.ts
+#, fuzzy
+msgid "node.dormer.placement.tooWide"
+msgstr "L’abbaino uscirebbe da questa falda del tetto."
 
 # Source-Hash: b46392d2ea865760
 # Review: required
@@ -29918,6 +30530,7 @@ msgstr "Ripristina parametri"
 # AI-Model: claude-opus-5-6
 # English: "Reset to default"
 #: packages/editor/src/components/ui/panels/authored-params.tsx
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
 #, fuzzy
 msgid "node.item.authoredParams.resetToDefault"
 msgstr "Ripristina predefinito"
@@ -32924,6 +33537,7 @@ msgstr "Versione tagliata"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Conical"
+#: packages/nodes/src/dormer/parametrics.ts
 #: packages/nodes/src/roof-segment/inspector.ts
 #, fuzzy
 msgid "node.roofSegment.panel.conical"
@@ -33805,6 +34419,16 @@ msgstr "Arco"
 msgid "node.shared.openingShape.archHeight"
 msgstr "Altezza dell'arco"
 
+# Source-Hash: 207a787bb31c4bc3
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Circle"
+#: packages/nodes/src/shared/opening-fields.ts
+#, fuzzy
+msgid "node.shared.openingShape.circle"
+msgstr "Cerchio"
+
 # Source-Hash: 69f9b1f2c8f465ff
 # Review: required
 # AI-Provider: claude-code
@@ -34249,6 +34873,366 @@ msgstr "Mensola"
 msgid "node.site.description"
 msgstr "Il contenitore principale che raccoglie edifici, zone e confine della proprietà."
 
+# Source-Hash: e5e59620f757cec2
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Alpine"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.alpine"
+msgstr "Alpino"
+
+# Source-Hash: 05b65242d8c48791
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Auto"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.auto"
+msgstr "Auto"
+
+# Source-Hash: a1873ae574e44c7e
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Auto (where the ground falls)"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.autoDirection"
+msgstr "Auto (verso valle)"
+
+# Source-Hash: 634635a2166efa2a
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "auto"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.automatic"
+msgstr "auto"
+
+# Source-Hash: 095f97b48aa63723
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Bank"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.bank"
+msgstr "Sponda"
+
+# Source-Hash: d707b269019821e7
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Bay / cove / fjord"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.bay"
+msgstr "Baia / cala / fiordo"
+
+# Source-Hash: ac5bbb66c76e27ad
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Beach"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.beach"
+msgstr "Spiaggia"
+
+# Source-Hash: a1975d79b8155ff1
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Bearing {degrees}°"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.bearing"
+msgstr "Azimut {degrees}°"
+
+# Source-Hash: 87ade08d112e565b
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Canyon"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.canyon"
+msgstr "Canyon"
+
+# Source-Hash: 2a2d292660fb17d4
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Cliff"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.cliff"
+msgstr "Scogliera"
+
+# Source-Hash: 7dd0526b8a643784
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Ocean coast"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.coast"
+msgstr "Costa oceanica"
+
+# Source-Hash: 4ca0e0e73229540c
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Default"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.default"
+msgstr "Predefinito"
+
+# Source-Hash: a5ee3b67d0c0c9f4
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Desert"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.desert"
+msgstr "Deserto"
+
+# Source-Hash: 48fc8c7b641cac2a
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "East"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.east"
+msgstr "Est"
+
+# Source-Hash: 9cab4d4c95f63cdd
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Flat"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.flat"
+msgstr "Pianeggiante"
+
+# Source-Hash: d76749697eb2cf14
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Hills"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.hills"
+msgstr "Colline"
+
+# Source-Hash: 020e9d907cba4ba1
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Island (sea all round)"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.island"
+msgstr "Isola (mare tutt’intorno)"
+
+# Source-Hash: e725f02886c1b4cb
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Lakefront"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.lake"
+msgstr "Riva di lago"
+
+# Source-Hash: 0013b0f9a5b5a570
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Inside lot"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.lot"
+msgstr "Dentro il lotto"
+
+# Source-Hash: 142bcb2841f423c5
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Mediterranean"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.mediterranean"
+msgstr "Mediterraneo"
+
+# Source-Hash: 47288a19b2c56748
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Mountain"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.mountain"
+msgstr "Montagna"
+
+# Source-Hash: f2953d2931e36d0c
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "None"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.none"
+msgstr "Nessuno"
+
+# Source-Hash: f94cb8139f3bbeba
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "North"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.north"
+msgstr "Nord"
+
+# Source-Hash: 66382fa7cf1a0dfd
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Northeast"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.northeast"
+msgstr "Nord-est"
+
+# Source-Hash: 9b36558b79a50eec
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Northwest"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.northwest"
+msgstr "Nord-ovest"
+
+# Source-Hash: c151bebbc4507caf
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Peninsula / cape"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.peninsula"
+msgstr "Penisola / capo"
+
+# Source-Hash: 3c1b30adaaf24e2f
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Custom outline"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.polygon"
+msgstr "Contorno personalizzato"
+
+# Source-Hash: bdaf7f5a8b7f7f85
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Real ground (address)"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.realGround"
+msgstr "Terreno reale (indirizzo)"
+
+# Source-Hash: 8fc2c4f2bc846a83
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Reset to auto"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.resetToAuto"
+msgstr "Ripristina automatico"
+
+# Source-Hash: c4a0c715c6492911
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "River / canal"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.river"
+msgstr "Fiume / canale"
+
+# Source-Hash: 6e2d8dd7cad4cf79
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "South"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.south"
+msgstr "Sud"
+
+# Source-Hash: 6b24d6c8c5bad80e
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Southeast"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.southeast"
+msgstr "Sud-est"
+
+# Source-Hash: 6d6713e82770b065
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Southwest"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.southwest"
+msgstr "Sud-ovest"
+
+# Source-Hash: d96ce21cd1535c9b
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Temperate"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.temperate"
+msgstr "Temperato"
+
+# Source-Hash: 494c50f4ed228357
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Tropical"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.tropical"
+msgstr "Tropicale"
+
+# Source-Hash: 4fc5ba99effb12f6
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "West"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.west"
+msgstr "Ovest"
+
 # Source-Hash: 91f90818d42a984e
 # Review: required
 # AI-Provider: claude-code
@@ -34289,6 +35273,14 @@ msgstr "APN"
 msgid "node.site.panel.autoMostNorthFacingEdge"
 msgstr "Auto — lato più esposto a nord"
 
+# Source-Hash: ab2fff4b35baa59f
+# Review: required
+# English: "Biome"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.panel.biome"
+msgstr "Bioma"
+
 # Source-Hash: bc493d7655b3e3ad
 # Review: required
 # AI-Provider: claude-code
@@ -34328,6 +35320,14 @@ msgstr "es. RS-60"
 #, fuzzy
 msgid "node.site.panel.eGTampaLdc27156"
 msgstr "es. Tampa LDC §27-156"
+
+# Source-Hash: 7cb84457d52cfe74
+# Review: required
+# English: "Environment"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.panel.environment"
+msgstr "Ambiente"
 
 # Source-Hash: 187e11889d08a2dc
 # Review: required
@@ -34398,6 +35398,14 @@ msgstr "Bordo anteriore (strada)"
 #, fuzzy
 msgid "node.site.panel.historicGround"
 msgstr "Quota storica del terreno"
+
+# Source-Hash: 4f6989d93a47a102
+# Review: required
+# English: "Horizon"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.panel.horizonTerrain"
+msgstr "Orizzonte"
 
 # Source-Hash: 4232218226616327
 # Review: required
@@ -34539,6 +35547,14 @@ msgstr "Salva illuminazione e visualizzazione attuali come predefinite di questo
 msgid "node.site.panel.setbacks"
 msgstr "Arretramenti"
 
+# Source-Hash: c481513011236930
+# Review: required
+# English: "Shoreline"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.panel.shoreStyle"
+msgstr "Linea di riva"
+
 # Source-Hash: 9ede31abea7ad545
 # Review: required
 # AI-Provider: claude-code
@@ -34658,6 +35674,46 @@ msgstr "Inserisci prima un indirizzo."
 #, fuzzy
 msgid "node.site.panel.useProjectLook"
 msgstr "Usa aspetto del progetto"
+
+# Source-Hash: 0f4fad921188a737
+# Review: required
+# English: "Water side"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.panel.waterDirection"
+msgstr "Lato acqua"
+
+# Source-Hash: 04e2fe221ac3b26e
+# Review: required
+# English: "Water"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.panel.waterGeography"
+msgstr "Acqua"
+
+# Source-Hash: 3957d302b404abb5
+# Review: required
+# English: "Water level"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.panel.waterLevel"
+msgstr "Livello dell’acqua"
+
+# Source-Hash: 406219bb4f441acb
+# Review: required
+# English: "Far shore"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.panel.waterReach"
+msgstr "Riva opposta"
+
+# Source-Hash: 3a0ccd6c46877a87
+# Review: required
+# English: "Width"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.panel.waterWidth"
+msgstr "Larghezza"
 
 # Source-Hash: a107b4d76d6972e3
 # Review: required
@@ -38582,6 +39638,7 @@ msgstr "Zoccolino"
 # AI-Model: claude-opus-5-6
 # English: "Side A"
 #: packages/nodes/src/wall/inspector.ts
+#: packages/nodes/src/wall/trim-bounds.ts
 #, fuzzy
 msgid "node.wall.panel.sideA"
 msgstr "Lato A"
@@ -38592,6 +39649,7 @@ msgstr "Lato A"
 # AI-Model: claude-opus-5-6
 # English: "Side B"
 #: packages/nodes/src/wall/inspector.ts
+#: packages/nodes/src/wall/trim-bounds.ts
 #, fuzzy
 msgid "node.wall.panel.sideB"
 msgstr "Lato B"
@@ -39026,6 +40084,14 @@ msgstr "Faccia esterna"
 msgid "node.wall.reference.right"
 msgstr "Destra"
 
+# Source-Hash: 8758d464002c7f66
+# Review: required
+# English: "Add stretch"
+#: packages/nodes/src/wall/trim-bounds.ts
+#, fuzzy
+msgid "node.wall.trim.addStretch"
+msgstr "Aggiungi tratto"
+
 # Source-Hash: 32d0bfee628c42a5
 # Review: required
 # AI-Provider: claude-code
@@ -39046,6 +40112,32 @@ msgstr "Battisedia"
 msgid "node.wall.trim.crown"
 msgstr "Cornice a soffitto"
 
+# Source-Hash: 135874d189176d13
+# Review: required
+# English: "End"
+#: packages/nodes/src/wall/trim-bounds.ts
+#, fuzzy
+msgid "node.wall.trim.end"
+msgstr "Fine"
+
+# Source-Hash: 15110f0ffc1f837a
+# Review: required
+# English: "Trim face"
+#: packages/nodes/src/wall/trim-bounds.ts
+#, fuzzy
+msgid "node.wall.trim.face"
+msgstr "Faccia della modanatura"
+
+# Source-Hash: 5b8e2890176b2523
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "No stretch"
+#: packages/nodes/src/wall/trim-bounds.ts
+#, fuzzy
+msgid "node.wall.trim.noStretch"
+msgstr "Nessun tratto"
+
 # Source-Hash: d9d55c5883a53789
 # Review: required
 # AI-Provider: claude-code
@@ -39055,6 +40147,42 @@ msgstr "Cornice a soffitto"
 #, fuzzy
 msgid "node.wall.trim.skirting"
 msgstr "Battiscopa"
+
+# Source-Hash: 0a26a1e61c825660
+# Review: required
+# English: "Start"
+#: packages/nodes/src/wall/trim-bounds.ts
+#, fuzzy
+msgid "node.wall.trim.start"
+msgstr "Inizio"
+
+# Source-Hash: 3076ebae4a828d2c
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Stretch {number}"
+#: packages/nodes/src/wall/trim-bounds.ts
+#, fuzzy
+msgid "node.wall.trim.stretch"
+msgstr "Tratto {number}"
+
+# Source-Hash: 72a3c15fcd3b743f
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "{face} · {start} – {end}"
+#: packages/nodes/src/wall/trim-bounds.ts
+#, fuzzy
+msgid "node.wall.trim.stretchSummary"
+msgstr "{face} · {start} – {end}"
+
+# Source-Hash: 6971027ba43d911a
+# Review: required
+# English: "Whole face"
+#: packages/nodes/src/wall/trim-bounds.ts
+#, fuzzy
+msgid "node.wall.trim.wholeFace"
+msgstr "Intera faccia"
 
 # Source-Hash: b1757d76048706b7
 # Review: required
@@ -39466,6 +40594,26 @@ msgstr "Singola"
 msgid "node.window.panel.sizeIsLimitedToTheWall"
 msgstr "La dimensione è limitata al muro, incluso lo spazio per il telaio dell'apertura."
 
+# Source-Hash: 98834490a933c3ba
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Slat angle"
+#: packages/nodes/src/window/louver-fields.ts
+#, fuzzy
+msgid "node.window.panel.slatAngle"
+msgstr "Angolo delle lamelle"
+
+# Source-Hash: c552ce4ca43c2d4e
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Slat spacing"
+#: packages/nodes/src/window/louver-fields.ts
+#, fuzzy
+msgid "node.window.panel.slatSpacing"
+msgstr "Distanza tra le lamelle"
+
 # Source-Hash: fdbb503f0941bd56
 # Review: required
 # AI-Provider: claude-code
@@ -39745,6 +40893,16 @@ msgstr "Fissa"
 #, fuzzy
 msgid "node.window.type.hopper"
 msgstr "A ribalta"
+
+# Source-Hash: 5dbab04ffb086cd1
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Slatted louver"
+#: packages/nodes/src/shared/opening-labels.ts
+#, fuzzy
+msgid "node.window.type.louver"
+msgstr "Griglia a lamelle"
 
 # Source-Hash: 5746be19ba2a53be
 # Review: required
@@ -40328,6 +41486,26 @@ msgstr "Spento"
 msgid "viewer.common.on"
 msgstr "Acceso"
 
+# Source-Hash: 0145e2e184ab5fad
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Pause day and night"
+#: packages/viewer/src/ui/components/day-night-toggle.tsx
+#, fuzzy
+msgid "viewer.daylight.cycle.pause"
+msgstr "Metti in pausa giorno e notte"
+
+# Source-Hash: 1f474a95406e8412
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Play day and night"
+#: packages/viewer/src/ui/components/day-night-toggle.tsx
+#, fuzzy
+msgid "viewer.daylight.cycle.play"
+msgstr "Riproduci giorno e notte"
+
 # Source-Hash: 922fc552e352165f
 # Review: required
 # AI-Provider: claude-code
@@ -40469,6 +41647,22 @@ msgstr "Occlusione ambientale a metà risoluzione"
 msgid "viewer.daylight.quality.title"
 msgstr "Qualità"
 
+# Source-Hash: c9a89c3c58ba180c
+# Review: required
+# English: "Ultra"
+#: packages/viewer/src/ui/components/render-settings-menu.tsx
+#, fuzzy
+msgid "viewer.daylight.quality.ultra"
+msgstr "Ultra"
+
+# Source-Hash: 877fceed7917b1d9
+# Review: required
+# English: "High lighting quality and sharper water reflections"
+#: packages/viewer/src/ui/components/render-settings-menu.tsx
+#, fuzzy
+msgid "viewer.daylight.quality.ultraDetail"
+msgstr "Illuminazione di alta qualità e riflessi dell’acqua più nitidi"
+
 # Source-Hash: 5cdc78a33073e842
 # Review: required
 # AI-Provider: claude-code
@@ -40489,31 +41683,21 @@ msgstr "Trascina il sole per impostare l’ora"
 msgid "viewer.daylight.sky.close"
 msgstr "Chiudi"
 
-# Source-Hash: 047f94cfff30d159
-# Review: required
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
-# English: "Cloud cover"
-#: packages/viewer/src/ui/components/sky-control.tsx
-#, fuzzy
-msgid "viewer.daylight.sky.cloudCover"
-msgstr "Copertura nuvolosa"
-
+# English: "Weather: {current}. Change to {next}"
 # Source-Hash: 0e5d4e93c4f657d4
 # Review: required
-# AI-Provider: claude-code
-# AI-Model: claude-opus-5-6
-# English: "Cloud cover: {current}. Change to {next}"
 #: packages/viewer/src/ui/components/sky-control.tsx
 #, fuzzy
 msgid "viewer.daylight.sky.cycleWeather"
 msgstr "Copertura nuvolosa: {current}. Passa a {next}"
 
-# Source-Hash: 485715dce7741562
-# Review: required
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
-# English: "Cycle cloud cover"
+# English: "Cycle weather"
+# Source-Hash: 485715dce7741562
+# Review: required
 #: packages/viewer/src/ui/components/sky-control.tsx
 #, fuzzy
 msgid "viewer.daylight.sky.cycleWeatherTip"
@@ -40700,8 +41884,7 @@ msgstr "Ora del giorno"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Clear"
-#: packages/viewer/src/ui/components/render-settings-menu.tsx
-#: packages/viewer/src/ui/components/sky-control.tsx
+#: packages/viewer/src/ui/lib/weather.ts
 #, fuzzy
 msgid "viewer.daylight.weather.clear"
 msgstr "Sereno"
@@ -40711,8 +41894,7 @@ msgstr "Sereno"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Cloudy"
-#: packages/viewer/src/ui/components/render-settings-menu.tsx
-#: packages/viewer/src/ui/components/sky-control.tsx
+#: packages/viewer/src/ui/lib/weather.ts
 #, fuzzy
 msgid "viewer.daylight.weather.cloudy"
 msgstr "Nuvoloso"
@@ -40722,8 +41904,7 @@ msgstr "Nuvoloso"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Fair"
-#: packages/viewer/src/ui/components/render-settings-menu.tsx
-#: packages/viewer/src/ui/components/sky-control.tsx
+#: packages/viewer/src/ui/lib/weather.ts
 #, fuzzy
 msgid "viewer.daylight.weather.fair"
 msgstr "Bello"
@@ -40733,11 +41914,30 @@ msgstr "Bello"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Overcast"
-#: packages/viewer/src/ui/components/render-settings-menu.tsx
-#: packages/viewer/src/ui/components/sky-control.tsx
+#: packages/viewer/src/ui/lib/weather.ts
 #, fuzzy
 msgid "viewer.daylight.weather.overcast"
 msgstr "Coperto"
+
+# Source-Hash: 7ea787c8e68e6270
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Rain"
+#: packages/viewer/src/ui/lib/weather.ts
+#, fuzzy
+msgid "viewer.daylight.weather.rain"
+msgstr "Pioggia"
+
+# Source-Hash: 44659c576dcdb62e
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Storm"
+#: packages/viewer/src/ui/lib/weather.ts
+#, fuzzy
+msgid "viewer.daylight.weather.storm"
+msgstr "Temporale"
 
 # Source-Hash: a1100ef1041993bd
 # Review: required
@@ -40745,6 +41945,7 @@ msgstr "Coperto"
 # AI-Model: claude-opus-5-6
 # English: "Weather"
 #: packages/viewer/src/ui/components/render-settings-menu.tsx
+#: packages/viewer/src/ui/components/sky-control.tsx
 #, fuzzy
 msgid "viewer.daylight.weather.title"
 msgstr "Meteo"
@@ -41178,6 +42379,26 @@ msgstr "Passeggiata: {state}"
 #, fuzzy
 msgid "viewer.walkthrough.shutters"
 msgstr "Persiane"
+
+# Source-Hash: a547e001ef36edea
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "day and night"
+#: packages/viewer/src/ui/components/walkthrough-sky.tsx
+#, fuzzy
+msgid "viewer.walkthroughHud.sky.cycle"
+msgstr "giorno e notte"
+
+# Source-Hash: b079edf2f20726e2
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "weather"
+#: packages/viewer/src/ui/components/walkthrough-sky.tsx
+#, fuzzy
+msgid "viewer.walkthroughHud.sky.weather"
+msgstr "meteo"
 
 # Source-Hash: d7cf5045c01b2eb9
 # Review: required

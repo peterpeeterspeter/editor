@@ -9,14 +9,19 @@ import {
   type ThumbnailGenerateEvent,
   useScene,
 } from '@pascal-app/core'
-import { sceneViewInterior } from '@pascal-app/core/agent-operations'
+import { type SceneViewInterior, sceneViewInterior } from '@pascal-app/core/agent-operations'
 import {
+  acquireLod0Lock,
+  compiledRoots,
+  compiledStoreyGroups,
   computeHeroFraming,
   createSnapshotPipeline,
+  expandHiddenHostIds,
   GRID_LAYER,
   heroCameraPose,
   holdLiveFrame,
   itemLightsForCapture,
+  type LodCaptureView,
   pendingSceneBuildCount,
   presentLevelsForCapture,
   refreshIsolation,
@@ -26,10 +31,14 @@ import {
   type SnapshotPipeline,
   settleCompiledFrames,
   snapLevelsToTruePositions,
+  syncCompiledFrames,
+  syncIsolationBatches,
   THUMBNAIL_HEIGHT,
   THUMBNAIL_WIDTH,
   temporarilyGroundWindowForCapture,
+  temporarilyHideFromScene,
   temporarilyHideNodeTypes,
+  temporarilyLiftManualRoomIsolation,
   temporarilyShowPresentation,
   temporarilyShowScanPoints,
   temporarilyShowShadowOnly,
@@ -435,6 +444,15 @@ function within<T>(promise: Promise<T>, ms: number, message: string): Promise<T>
   ]).finally(() => clearTimeout(timer))
 }
 
+/** The hold a picture needs on the scene's detail, given up like the build when a model never comes. */
+async function holdSceneDetail(view?: LodCaptureView): Promise<() => void> {
+  const wait = new AbortController()
+  const held = acquireLod0Lock(wait.signal, view)
+  return within(held, SCENE_BUILD_MAX_MS, 'The models did not finish loading.').finally(() =>
+    wait.abort(),
+  )
+}
+
 /** A readback or a host callback that takes longer than this is abandoned so the next capture runs. */
 const CAPTURE_SETTLE_MS = 120_000
 
@@ -493,15 +511,17 @@ export function presentFinished(): () => void {
   if (
     viewer.timeOfDay !== FINISHED_PRESENTATION.timeOfDay ||
     viewer.timeOfDayMinutes !== null ||
-    viewer.skyLive
+    viewer.skyLive ||
+    viewer.dayNightCycle
   ) {
-    const { timeOfDay, timeOfDayMinutes, skyLive } = viewer
+    const { timeOfDay, timeOfDayMinutes, skyLive, dayNightCycle } = viewer
     viewer.setTimeOfDay(FINISHED_PRESENTATION.timeOfDay)
     restores.push(() => {
       const next = useViewer.getState()
       next.setTimeOfDay(timeOfDay)
       if (timeOfDayMinutes !== null) next.setTimeOfDayMinutes(timeOfDayMinutes)
       if (skyLive) next.setSkyLive(true)
+      if (dayNightCycle) next.setDayNightCycle(true)
     })
   }
   if (viewer.weather !== FINISHED_PRESENTATION.weather) {
@@ -586,30 +606,64 @@ function clipSceneFor(
  * floors and this floor's roofs and ceilings out of the picture, everything
  * on it cut where core says (sceneViewInterior, from the scene as this editor
  * has it) and its shadows with it, and whatever the user's solo or isolation
- * holds back on it shown. The site's ground follows this floor, not the
+ * holds back on it shown; with `cutaway: false` the floor stays whole, uncut
+ * and under its own ceilings. The site's ground follows this floor, not the
  * user's: veiled wholesale over a floor below grade; over one only partly
  * below grade, or at grade behind a hillside, veiled only where it stands
  * between this frame's camera and the floor (the ground window).
  */
 export function interiorCutaway(
-  levelId: string,
+  interiorOrLevelId: string | SceneViewInterior,
   restore: (callback: () => void) => void,
   camera?: THREE.Camera,
+  options?: { roomId?: string; isolate?: boolean },
 ) {
+  const levelId =
+    typeof interiorOrLevelId === 'string' ? interiorOrLevelId : interiorOrLevelId.levelId
+  const resolvedOptions =
+    typeof interiorOrLevelId === 'string'
+      ? options
+      : {
+          roomId: options?.roomId ?? interiorOrLevelId.roomId,
+          isolate: options?.isolate ?? interiorOrLevelId.isolate,
+          cutaway: interiorOrLevelId.cutaway,
+        }
   const { nodes } = useScene.getState()
-  const { cutHeight, hiddenIds } = sceneViewInterior(nodes, levelId)
+  const { cutHeight, hiddenIds } = sceneViewInterior(nodes, levelId, resolvedOptions)
   const floor = sceneRegistry.nodes.get(levelId)
   if (!floor) throw new Error('The floor to look inside is not built yet. Try again.')
-  for (const id of hiddenIds) {
-    const object = sceneRegistry.nodes.get(id)
-    if (!object?.visible) continue
-    object.visible = false
-    restore(() => {
-      object.visible = true
-    })
+
+  // Registered first so on reverse unwind batches and compiled frames re-sync AFTER every
+  // visibility hold and clipping group has been restored.
+  const syncDrawn = () => {
+    syncIsolationBatches()
+    syncCompiledFrames()
   }
+  restore(syncDrawn)
+
+  // Lift manual room isolation, paint isolation, and solo shadow-only holds BEFORE applying
+  // tile-specific `'capture-hidden'` holds so tile holds are never stripped.
   restore(temporarilyShowPresentation(floor))
-  restore(clipSceneFor(floor, [{ normal: [0, -1, 0], constant: cutHeight }], true))
+  for (const compiledRoot of compiledRoots()) {
+    restore(temporarilyShowPresentation(compiledRoot))
+  }
+
+  // Apply tile hiding across BOTH ordinary subtrees and compiled stand-ins/storeys via the
+  // dedicated `'capture-hidden'` reason, preserving authored `obj.visible`, shadows, and picking.
+  for (const id of expandHiddenHostIds(hiddenIds, nodes)) {
+    const object = sceneRegistry.nodes.get(id)
+    if (!object) continue
+    restore(temporarilyHideFromScene(object, 'capture-hidden'))
+  }
+
+  // Clip BOTH the ordinary floor subtree AND the compiled storey group for `levelId`.
+  // A null height is a floor asked for whole (`cutaway: false`).
+  if (cutHeight !== null) {
+    const cut: Parameters<typeof clipSceneFor>[1] = [{ normal: [0, -1, 0], constant: cutHeight }]
+    for (const root of [floor, ...compiledStoreyGroups(levelId)])
+      restore(clipSceneFor(root, cut, true))
+  }
+
   const standing = levelGradeStanding(nodes, levelId)
   if (standing === 'below-grade' || !camera) {
     restore(temporarilyVeilGround(standing !== 'at-grade'))
@@ -617,6 +671,8 @@ export function interiorCutaway(
     restore(temporarilyVeilGround(false))
     restore(temporarilyGroundWindowForCapture(camera, nodes, levelId))
   }
+
+  syncDrawn()
 }
 
 /**
@@ -668,7 +724,7 @@ export function capturesScans(
  * of the viewport go on changing while the picture waits its turn and for the scene to be built.
  */
 function viewNow({ camera, controls, gl }: Pick<RootState, 'camera' | 'controls' | 'gl'>) {
-  const { sceneAppearance: theme, shading, edges } = useViewer.getState()
+  const { sceneAppearance: theme, shading, edges, debugAov } = useViewer.getState()
   const at = camera.position
   // Walk / drone captures run without orbit controls, so there is no orbit target to read.
   // Synthesize one down the view axis — otherwise the saved snapshot carries no framing to
@@ -681,7 +737,7 @@ function viewNow({ camera, controls, gl }: Pick<RootState, 'camera' | 'controls'
     camera: camera.clone(),
     target: target.toArray() as [number, number, number],
     canvasSize: [gl.domElement.width, gl.domElement.height] as [number, number],
-    look: { theme, grade: shading === 'rendered' },
+    look: { theme, grade: shading === 'rendered', debugAov },
     edges,
   }
 }
@@ -694,6 +750,59 @@ export function captureHiddenTypes(
   event: Pick<ThumbnailGenerateEvent, 'cameraPose' | 'ortho' | 'perspective' | 'hideTypes'>,
 ): string[] {
   return ['guide', 'spawn', ...(capturesScans(event) ? [] : ['scan']), ...(event.hideTypes ?? [])]
+}
+
+/**
+ * Whether a picture first brings every visual to full detail: instanced trees, terrain tiers and
+ * batches stand down and every item loads its own model, which costs a large scene seconds each
+ * time. A routine look an agent takes of the scene (view_scene: ephemeral, its own camera, a
+ * standard frame at canvas scale) does not need it: it keeps the scene as drawn and loads only the
+ * detail its camera needs. Every picture that is kept or measured is taken at full detail: a
+ * snapshot, the hero shot, an authored pose, a sheet's print-scale or sectioned view, an area crop
+ * with its id pass. `preserveLod` states the choice outright.
+ */
+export function captureRequiresLod0(
+  event: Pick<
+    ThumbnailGenerateEvent,
+    | 'preserveLod'
+    | 'ephemeral'
+    | 'ortho'
+    | 'perspective'
+    | 'cameraPose'
+    | 'snapLevels'
+    | 'captureMode'
+    | 'supersample'
+    | 'clip'
+  >,
+): boolean {
+  if (event.preserveLod !== undefined) return !event.preserveLod
+  return !(
+    event.ephemeral === true &&
+    Boolean(event.ortho ?? event.perspective) &&
+    !event.cameraPose &&
+    !event.snapLevels &&
+    (event.captureMode ?? 'standard') === 'standard' &&
+    (event.supersample ?? 1) <= 1 &&
+    !event.clip?.length
+  )
+}
+
+/**
+ * Whether a picture that keeps the scene's detail also hides no node of its own, so batched and
+ * instanced draws can stay through it. An interior view, a presentation, a section or a hidden
+ * node type hides source nodes one by one, which a batch drawn for them would not follow.
+ */
+export function captureKeepsBatches(
+  event: Parameters<typeof captureRequiresLod0>[0] &
+    Pick<ThumbnailGenerateEvent, 'interior' | 'presentation' | 'hideTypes'>,
+): boolean {
+  return (
+    !captureRequiresLod0(event) &&
+    !event.interior &&
+    !event.presentation &&
+    !event.clip?.length &&
+    !event.hideTypes?.length
+  )
 }
 
 export const ThumbnailGenerator = ({ onThumbnailCapture }: ThumbnailGeneratorProps) => {
@@ -852,6 +961,9 @@ export const ThumbnailGenerator = ({ onThumbnailCapture }: ThumbnailGeneratorPro
           if (pose && isTabHidden()) throw new Error(HIDDEN_TAB)
           // a sheet's capture runs frames by hand in a scene set up for the
           // picture: the viewport keeps its last frame meanwhile
+          const requireLod0 = captureRequiresLod0(event)
+          const keepBatches = captureKeepsBatches(event)
+          let releaseLod = requireLod0 ? await holdSceneDetail() : null
           const releaseLiveFrame = pose ? holdLiveFrame(HOLD_MAX_MS) : null
 
           try {
@@ -969,13 +1081,26 @@ export const ThumbnailGenerator = ({ onThumbnailCapture }: ThumbnailGeneratorPro
               ...(isOrtho && { zoom: (mainCamera as THREE.OrthographicCamera).zoom }),
             }
 
+            if (!requireLod0) {
+              // A routine look holds its own view instead of the lock: the scene keeps its
+              // instancing and batches, and loads the detail this camera needs. An owner that
+              // picks its tier on a frame does so on the pumped one, before the scene is awaited.
+              releaseLod = await holdSceneDetail({
+                camera: thumbnailCamera,
+                height: standardSize?.h ?? height,
+              })
+              await pumpFrames(advance, clock, 1)
+            }
             const pending = await untilSceneBuilt()
-            trace('scene-built', { pending })
+            trace('scene-built', { pending, lod0: requireLod0, keepBatches })
             await pumpFrames(advance, clock, 2)
 
             // the scene as the picture wants it, for one render; `restore` puts
             // every change back right after it
             const setUp = (restore: (callback: () => void) => void) => {
+              // Registered first so on reverse unwind (including after a failed tile), compiled
+              // storey/node visibility re-syncs AFTER all restored holds are back in place.
+              restore(() => syncCompiledFrames())
               // A picture is read for its rooms, taken in the world's own light: the earth the
               // person's view turns to under the ground (sky, fog, vignette, the sky's lights)
               // is not in it.
@@ -987,6 +1112,12 @@ export const ThumbnailGenerator = ({ onThumbnailCapture }: ThumbnailGeneratorPro
                   useViewer.getState().setLevelMode('stacked')
                 }
                 restore(snapLevelsToTruePositions())
+              }
+              // Posed / caller-framed captures (view_scene interiors & exteriors, sheets, hero
+              // shots, authored poses) lift manual `/` room isolation first so tile-specific
+              // visibility is applied cleanly over the whole scene and restored losslessly.
+              if (interior || pose || cameraPose || snapLevels || event.presentation) {
+                restore(temporarilyLiftManualRoomIsolation(scene))
               }
               // Hidden here, whether or not the system listeners are registered.
               restore(temporarilyHideNodeTypes(hiddenTypes))
@@ -1031,9 +1162,12 @@ export const ThumbnailGenerator = ({ onThumbnailCapture }: ThumbnailGeneratorPro
               restore(() => emitter.emit('thumbnail:after-capture', undefined))
               // Walls whole, as built, whatever the user's wall mode: an
               // authored pose is not the user's view, an interior is cut below.
+              const wholeWalls = Boolean(cameraPose || interior)
               emitter.emit(
                 'thumbnail:before-capture',
-                cameraPose || interior ? { wholeWalls: true } : undefined,
+                wholeWalls || keepBatches
+                  ? { ...(wholeWalls && { wholeWalls }), ...(keepBatches && { preserveLod: true }) }
+                  : undefined,
               )
               if (cameraPose) {
                 restore(snapLevelsToTruePositions())
@@ -1052,7 +1186,7 @@ export const ThumbnailGenerator = ({ onThumbnailCapture }: ThumbnailGeneratorPro
                 cameraData.presentation = event.presentation
               }
               if (interior) {
-                interiorCutaway(interior.levelId, restore, thumbnailCamera)
+                interiorCutaway(interior, restore, thumbnailCamera)
                 restore(lightInterior(scene, thumbnailCamera))
               } else if (snapLevels || pose || cameraPose) {
                 exteriorGroundForCapture(restore, Boolean(cameraPose || pose), thumbnailCamera)
@@ -1060,6 +1194,7 @@ export const ThumbnailGenerator = ({ onThumbnailCapture }: ThumbnailGeneratorPro
               // Last, with the camera where the picture is taken from: the item lights that
               // matter to it, at full strength.
               restore(itemLightsForCapture(scene, thumbnailCamera))
+              syncCompiledFrames()
             }
             // The scene pass is a FRAME-updated node: it renders once per node
             // frame, and only the animation loop advances that frame. With the
@@ -1376,6 +1511,7 @@ export const ThumbnailGenerator = ({ onThumbnailCapture }: ThumbnailGeneratorPro
               'The snapshot host never took the frame.',
             )
           } finally {
+            releaseLod?.()
             releaseLiveFrame?.()
             // a sheet capture (transparent ground, ink edges, an orthographic
             // camera) sets the environment the live viewer shares; put the
@@ -1389,6 +1525,7 @@ export const ThumbnailGenerator = ({ onThumbnailCapture }: ThumbnailGeneratorPro
                   grade: useViewer.getState().shading === 'rendered',
                   edges: useViewer.getState().edges,
                   camera: getThree().camera,
+                  debugAov: useViewer.getState().debugAov,
                 })
               } catch (error) {
                 trace('restore-environment', String(error))

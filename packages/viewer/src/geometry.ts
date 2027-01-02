@@ -2,6 +2,7 @@
 
 export { applyWorldScaleBoxUVs } from './lib/box-uv'
 export * from './lib/csg-utils'
+export { setGroupsSortedByMaterial } from './lib/geometry-groups'
 export { SOLAR_PANEL_DEFAULT_REF } from './lib/geometry-material-refs'
 export { groupedGeometryToPlain, plainToGroupedGeometry } from './lib/grouped-plain-geometry'
 export {
@@ -13,8 +14,17 @@ export { createNodeTopSurfaceHeightSampler } from './lib/node-top-surface-height
 export { markPureRaycast } from './lib/pure-raycast'
 export { buildTerrainPerimeterFillGeometry } from './lib/terrain-perimeter-fill'
 export {
+  bootstrapLevel,
+  isChunkyMesh,
+  lodStandIns,
+  type VisualLevel,
+  visualArtifact,
+} from './lib/visual-lod'
+export {
   buildPlainCeilingGeometry,
   CEILING_CAP_MESH,
+  CEILING_FRAME_MESH,
+  CEILING_MEDALLION_MESH,
   CEILING_REGION_MESH,
   type CeilingGeometryDeps,
   ceilingMaterialSlots,
@@ -44,6 +54,7 @@ export {
   resolveDoorGeometryDependencies,
 } from './systems/door/door-recipe'
 export * from './systems/roof/roof-cuts'
+export { getRoofSegmentHostSolid } from './systems/roof/roof-host-solid'
 export * from './systems/roof/roof-recipe'
 export { roofMaterialSlots } from './systems/roof/roof-slot-descriptors'
 export { levelWallCladdingRef, levelWallFaceRef } from './systems/roof/roof-wall-materials'

@@ -14,11 +14,15 @@ import {
   useDrawnTransforms,
   useScene,
   type WallNode,
+  type WallTopProfile,
+  wallsBelow,
+  wallTopProfileIn,
   type ZoneNode,
   zoneHasWallFinish,
 } from '@pascal-app/core'
 import { type Matrix4, type Mesh, type Object3D, Vector3 } from 'three'
 import type { CompilerStandIn } from '../../engine/compiler/stand-in'
+import { pendingCompiledFrameCount } from '../../lib/compiled-frame-sync'
 import { documentMatrix } from '../../lib/element-group-transform'
 import { isRevealWaiting } from '../../lib/reveal-pending'
 import { wallCompilerHooks } from './compiler-hooks'
@@ -93,7 +97,37 @@ export function wallGeometryChildren(
       return live?.position ? { ...effective, position: live.position } : effective
     })
 }
-export { pendingCompiledFrameCount as getPendingWallRebuildCount } from '../../lib/compiled-frame-sync'
+
+/** Everything the compilers still owe, walls or not. */
+export { pendingCompiledFrameCount as getPendingWallRebuildCount }
+
+const pendingNodeReaders = new Set<(id: AnyNodeId) => boolean>()
+
+/** Each compiler tells here whether it still owes a node its geometry. */
+export function registerPendingNodeReader(reader: (id: AnyNodeId) => boolean): () => void {
+  pendingNodeReaders.add(reader)
+  return () => {
+    pendingNodeReaders.delete(reader)
+  }
+}
+
+/** Whether a compiler still owes a node its geometry. */
+export function isGeometryPending(id: AnyNodeId): boolean {
+  for (const isPending of pendingNodeReaders) if (isPending(id)) return true
+  return false
+}
+
+/** The walls alone, of one level when it is given, whose geometry the compilers still owe. */
+export function getPendingWallCount(levelId?: string): number {
+  if (!pendingCompiledFrameCount()) return 0
+  let count = 0
+  const walls = queryNodes(useScene.getState().nodes, {
+    type: 'wall',
+    ...(levelId === undefined ? {} : { parentId: levelId }),
+  })
+  for (const { id } of walls) if (isGeometryPending(id)) count++
+  return count
+}
 
 let zoneFinishEpoch: string | undefined
 let zoneFinishNodes: Record<AnyNodeId, AnyNode> | null = null
@@ -161,7 +195,10 @@ export function markWallsForZoneFinishChanges(): void {
 /** Keep joints one hop wide. Linking walls as ordinary reverse dependencies
  * would rebuild the entire connected component on every endpoint move. */
 export class WallNeighbours {
-  private readonly previous = new Map<string, { wall: WallNode; adjacent: Set<string> }>()
+  private readonly previous = new Map<
+    string,
+    { wall: WallNode; adjacent: Set<string>; topProfile: WallTopProfile | null }
+  >()
   private previewAdjacent = new Set<string>()
   clear() {
     this.previous.clear()
@@ -174,8 +211,22 @@ export class WallNeighbours {
   }
   track(id: string, node: AnyNode | undefined, nodes: Readonly<Record<string, AnyNode>>) {
     if (isNativeWall(node))
-      this.previous.set(id, { wall: node, adjacent: this.adjacent(node, nodes) })
+      this.previous.set(id, {
+        wall: node,
+        adjacent: this.adjacent(node, nodes),
+        topProfile: wallTopProfileIn(node, nodes),
+      })
     else this.previous.delete(id)
+  }
+  /** The walls under one that came, went or moved, whose tops no longer reach the same runs of it. */
+  private *under(walls: (WallNode | undefined)[], nodes: Readonly<Record<string, AnyNode>>) {
+    for (const wall of walls)
+      if (wall)
+        for (const lower of wallsBelow(wall, nodes)) {
+          const built = this.previous.get(lower.id)
+          if (built && !areSemanticValuesEqual(built.topProfile, wallTopProfileIn(lower, nodes)))
+            yield lower.id
+        }
   }
   related(ids: Iterable<string>, nodes: Readonly<Record<string, AnyNode>>) {
     const result = new Set<string>()
@@ -191,6 +242,8 @@ export class WallNeighbours {
         continue
       for (const other of previous?.adjacent ?? []) if (nodes[other]) result.add(other)
       if (isNativeWall(node)) for (const other of this.adjacent(node, nodes)) result.add(other)
+      const now = isNativeWall(node) ? node : undefined
+      for (const lower of this.under([previous?.wall, now], nodes)) result.add(lower)
     }
     return result
   }

@@ -532,6 +532,30 @@ export const VOCABULARY: VocabularyRow[] = [
     status: 'adopted',
   },
   {
+    concept: 'Site water',
+    pascal: 'site.water',
+    area: 'spatial',
+    status: 'adopted',
+  },
+  {
+    concept: 'Site water bodies',
+    pascal: 'site.waters',
+    area: 'spatial',
+    status: 'adopted',
+  },
+  {
+    concept: 'Site environment',
+    pascal: 'site.environment',
+    area: 'spatial',
+    status: 'adopted',
+  },
+  {
+    concept: 'Site surrounding buildings',
+    pascal: 'site.surroundingBuildings',
+    area: 'spatial',
+    status: 'adopted',
+  },
+  {
     concept: 'Site ground visibility',
     pascal: 'site.showGround',
     area: 'spatial',
@@ -678,6 +702,12 @@ export const VOCABULARY: VocabularyRow[] = [
     area: 'spatial',
     status: 'adopted',
     archicad: 'Height to next',
+  },
+  {
+    concept: 'Linked storey',
+    pascal: 'level.instanceOf',
+    area: 'spatial',
+    status: 'adopted',
   },
   {
     concept: 'Storey stack offset',

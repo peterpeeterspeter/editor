@@ -3697,6 +3697,14 @@ msgstr "品質：低"
 msgid "editor.commands.qualityMedium"
 msgstr "品質：中"
 
+# Source-Hash: c4dfe39df6fb5feb
+# Review: required
+# English: "Quality: Ultra"
+#: packages/editor/src/components/ui/command-palette/editor-commands.tsx
+#, fuzzy
+msgid "editor.commands.qualityUltra"
+msgstr "品質：ウルトラ"
+
 # Source-Hash: 34b7ca7ff46c44a9
 # Review: required
 # AI-Provider: claude-code
@@ -3847,6 +3855,426 @@ msgstr "部屋にホバーして境界をプレビューし、クリックで配
 msgid "editor.drawing.pointLimit"
 msgstr "64点の上限に達しました。形状を完成させるか、点を削除してください。"
 
+# Review: required
+# Source-Hash: 70f8eb319a09abd1
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Feature wall"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.accent"
+msgstr "アクセントウォール"
+
+# Review: required
+# Source-Hash: afcc2dbfb01b5e3f
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Add layer"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.add"
+msgstr "レイヤーを追加"
+
+# Review: required
+# Source-Hash: 95309dea75b11de5
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "No selection means all room walls; feature walls require a selection."
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.allWalls"
+msgstr "何も選択しない場合は部屋のすべての壁が対象になります。アクセントウォールには壁の選択が必要です。"
+
+# Review: required
+# Source-Hash: 41305e4ff35d38b3
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Along cabinet run"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.alongRun"
+msgstr "キャビネットの並びに沿って"
+
+# Review: required
+# Source-Hash: 1fb20983290d7a6f
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Room dressing applied."
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.applied"
+msgstr "部屋の仕上げを適用しました。"
+
+# Review: required
+# Source-Hash: 417cf9c08b0b8d6c
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Apply"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.apply"
+msgstr "適用"
+
+# Review: required
+# Source-Hash: 36bb7c2a6edcd792
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Around fixtures"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.around"
+msgstr "設備の周囲"
+
+# Review: required
+# Source-Hash: aae6cc2a23aeb0e1
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "ceiling"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.ceiling"
+msgstr "天井"
+
+# Review: required
+# Source-Hash: 32d0bfee628c42a5
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Chair rail"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.chairRail"
+msgstr "チェアレール"
+
+# Review: required
+# Source-Hash: 42c592c36ce5b481
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Choose a base run"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.chooseRun"
+msgstr "下部キャビネットの並びを選択"
+
+# Review: required
+# Source-Hash: 49643244a196a45d
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Crown"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.crown"
+msgstr "廻り縁"
+
+# Review: required
+# Source-Hash: 99ac4d03c3061f3a
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Depth"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.depth"
+msgstr "奥行き"
+
+# Review: required
+# Source-Hash: a06a50e63f0c240e
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Move down"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.down"
+msgstr "下へ移動"
+
+# Review: required
+# Source-Hash: 2c4e1ee5b5ddee36
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Existing or default"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.existing"
+msgstr "既存または既定"
+
+# Review: required
+# Source-Hash: 29fb2ac4894d511b
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "The room could not be dressed. No changes were applied."
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.failed"
+msgstr "部屋の仕上げを適用できませんでした。変更は加えられていません。"
+
+# Review: required
+# Source-Hash: b3907da0ad234f10
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Finish"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.finish"
+msgstr "仕上げ"
+
+# Review: required
+# Source-Hash: 6a842dc873ae0b7b
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "library:… / scene:… / #rrggbb"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.finishPlaceholder"
+msgstr "library:… / scene:… / #rrggbb"
+
+# Review: required
+# Source-Hash: 702140636ff3977a
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "From"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.from"
+msgstr "開始位置"
+
+# Review: required
+# Source-Hash: 131bac2467f4fdf6
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Full height"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.full"
+msgstr "全高"
+
+# Review: required
+# Source-Hash: 646ef0fbcbc58edf
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Height"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.height"
+msgstr "高さ"
+
+# Review: required
+# Source-Hash: fc318493e95f53dc
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Layer type"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.kind"
+msgstr "レイヤーの種類"
+
+# Review: required
+# Source-Hash: 8d484577c8370d12
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Layer {number}"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.layer"
+msgstr "レイヤー {number}"
+
+# Review: required
+# Source-Hash: ac333c71ced986e1
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Margin"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.margin"
+msgstr "余白"
+
+# Review: required
+# Source-Hash: 0f0e13abf9b2bb67
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Offset"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.offset"
+msgstr "オフセット"
+
+# Review: required
+# Source-Hash: b3be684ac62fbf53
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Placement"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.placement"
+msgstr "配置"
+
+# Review: required
+# Source-Hash: 20226b68d5467072
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Preview"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.preview"
+msgstr "プレビュー"
+
+# Review: required
+# Source-Hash: 4d29461a2bbbde99
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Preview only — nothing changed."
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.previewOnly"
+msgstr "プレビューのみ — 変更はありません。"
+
+# Review: required
+# Source-Hash: 96ad4bd0f7baa40e
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Profile"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.profile"
+msgstr "断面形状"
+
+# Review: required
+# Source-Hash: 9f0722e1b1299f59
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "{count} of 8 face regions"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.regionCount"
+msgstr "壁面領域 {count}/8"
+
+# Review: required
+# Source-Hash: 19e68acf5a0b92e9
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Along {start}–{end}; height {bottom}–{top}"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.regionExtent"
+msgstr "壁に沿う範囲 {start}–{end}、高さ {bottom}–{top}"
+
+# Review: required
+# Source-Hash: ca36e9fd7fba1fce
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Remove layer"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.remove"
+msgstr "レイヤーを削除"
+
+# Source-Hash: f486903f4e3a0412
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Apply replaces this room’s previous dressing regions, not hand paint. An empty stack removes those regions; trims stay. Results are in metres."
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.replaces"
+msgstr "適用すると、この部屋の以前の仕上げ領域が置き換えられます（手描きのペイントは対象外）。スタックが空の場合、その領域は削除され、モールディングは残ります。結果はメートル単位です。"
+
+# Review: required
+# Source-Hash: 58327a6cea2d37de
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Selected walls"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.selectedWalls"
+msgstr "選択した壁"
+
+# Review: required
+# Source-Hash: d9d55c5883a53789
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Skirting"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.skirting"
+msgstr "幅木"
+
+# Review: required
+# Source-Hash: 6cf2493608aab3fb
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Splashback"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.splashback"
+msgstr "防汚パネル"
+
+# Review: required
+# Source-Hash: 590dc223596c70b5
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Tiles"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.tiles"
+msgstr "タイル"
+
+# Review: required
+# Source-Hash: de8b1eec4e822619
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Dress room"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.title"
+msgstr "部屋の仕上げ"
+
+# Review: required
+# Source-Hash: b3214a20e45a7aed
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "To"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.to"
+msgstr "終了位置"
+
+# Review: required
+# Source-Hash: d49ea60a2312df2f
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Move up"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.up"
+msgstr "上へ移動"
+
+# Review: required
+# Source-Hash: 7bf994f4d164e33a
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Wainscot"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.wainscot"
+msgstr "腰壁"
+
+# Review: required
+# Source-Hash: ae801874723635b1
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "wall end"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.wallEnd"
+msgstr "壁の端"
+
+# Review: required
+# Source-Hash: aac9a732d2159ccc
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Walls"
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
+#, fuzzy
+msgid "editor.dressing.walls"
+msgstr "壁"
+
 # Source-Hash: aeac665749d3101d
 # Review: required
 # AI-Provider: claude-code
@@ -3967,6 +4395,16 @@ msgstr "下に階層を追加"
 msgid "editor.floatingLevelSelector.cancel"
 msgstr "キャンセル"
 
+# Source-Hash: b0ff64588b6b9c82
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Collapse levels"
+#: packages/editor/src/components/ui/floating-level-selector.tsx
+#, fuzzy
+msgid "editor.floatingLevelSelector.collapse"
+msgstr "階層を折りたたむ"
+
 # Source-Hash: b26de372b4b0eaac
 # Review: required
 # AI-Provider: claude-code
@@ -4037,6 +4475,46 @@ msgstr "オプションを指定して複製..."
 msgid "editor.floatingLevelSelector.exitUnitFocus"
 msgstr "ユニットのフォーカスを終了"
 
+# Source-Hash: 703108faee5ce7ee
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Expand levels"
+#: packages/editor/src/components/ui/floating-level-selector.tsx
+#, fuzzy
+msgid "editor.floatingLevelSelector.expand"
+msgstr "階層を展開"
+
+# Source-Hash: f1829743b5ad041b
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Filter floors…"
+#: packages/editor/src/components/ui/floating-level-selector.tsx
+#, fuzzy
+msgid "editor.floatingLevelSelector.filter"
+msgstr "フロアを絞り込む…"
+
+# Source-Hash: 0986db7d521aaf55
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Floor above"
+#: packages/editor/src/components/ui/floating-level-selector.tsx
+#, fuzzy
+msgid "editor.floatingLevelSelector.floorAbove"
+msgstr "上のフロア"
+
+# Source-Hash: d7bf65263d62bc3b
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Floor below"
+#: packages/editor/src/components/ui/floating-level-selector.tsx
+#, fuzzy
+msgid "editor.floatingLevelSelector.floorBelow"
+msgstr "下のフロア"
+
 # Source-Hash: a88c3f8bed58b4fa
 # Review: required
 # AI-Provider: claude-code
@@ -4106,6 +4584,26 @@ msgstr "ここに階層を挿入"
 #, fuzzy
 msgid "editor.floatingLevelSelector.levelHeight"
 msgstr "階層の高さ"
+
+# Source-Hash: cc3d601d59e2e26c
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Levels"
+#: packages/editor/src/components/ui/floating-level-selector.tsx
+#, fuzzy
+msgid "editor.floatingLevelSelector.levels"
+msgstr "階層"
+
+# Source-Hash: af2f786461605ae6
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "No matching floors"
+#: packages/editor/src/components/ui/floating-level-selector.tsx
+#, fuzzy
+msgid "editor.floatingLevelSelector.noMatches"
+msgstr "一致するフロアはありません"
 
 # Source-Hash: 91af436e81bb0875
 # Review: required
@@ -6584,6 +7082,17 @@ msgstr "フィニアル"
 #, fuzzy
 msgid "editor.inspector.field.fittingType.18mz17s"
 msgstr "継手の種類"
+
+# Source-Hash: 30677371ae61ba12
+# Review: required
+# AI-Provider: anthropic
+# AI-Model: claude-opus-5-5
+# Review-Notes: Offline coding-assistant draft in architectural/editor context; no translation-provider call; fluent human review required.
+# English: "Flashing"
+#: packages/nodes/src/i18n/definition-messages.ts
+#, fuzzy
+msgid "editor.inspector.field.flashing.1y1nk7r"
+msgstr "雨押さえ"
 
 # Source-Hash: 3c1aec5e6fb180cf
 # Review: required
@@ -10241,6 +10750,14 @@ msgstr "コンクリートパッド"
 msgid "editor.inspector.option.condenser.a74nps"
 msgstr "室外機"
 
+# Review: required
+# Source-Hash: 3241ecabee8221a1
+# English: "Conical"
+#: packages/nodes/src/i18n/definition-messages.ts
+#, fuzzy
+msgid "editor.inspector.option.conical.1d9dreq"
+msgstr "円錐"
+
 # Source-Hash: 81318a19591adf07
 # Review: required
 # AI-Provider: claude-code
@@ -10330,6 +10847,16 @@ msgstr "曲線"
 #, fuzzy
 msgid "editor.inspector.option.cylinder.eol6vj"
 msgstr "円柱"
+
+# Source-Hash: 0b56aec680e60761
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Cypress"
+#: packages/nodes/src/i18n/definition-messages.ts
+#, fuzzy
+msgid "editor.inspector.option.cypress.1roy60g"
+msgstr "イトスギ"
 
 # Source-Hash: 53f224e2828d5ab7
 # Review: required
@@ -10957,6 +11484,16 @@ msgstr "なし"
 msgid "editor.inspector.option.oak.30bb4i"
 msgstr "オーク"
 
+# Source-Hash: 9ad4e02255dfd3b8
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Olive"
+#: packages/nodes/src/i18n/definition-messages.ts
+#, fuzzy
+msgid "editor.inspector.option.olive.4du25o"
+msgstr "オリーブ"
+
 # Source-Hash: 7b6e4a6b86ba5112
 # Review: required
 # AI-Provider: claude-code
@@ -10996,6 +11533,16 @@ msgstr "オープンラック"
 #, fuzzy
 msgid "editor.inspector.option.oval.1jiqzxx"
 msgstr "楕円"
+
+# Source-Hash: e13b23a5792ab324
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Palm"
+#: packages/nodes/src/i18n/definition-messages.ts
+#, fuzzy
+msgid "editor.inspector.option.palm.1un0tn1"
+msgstr "ヤシ"
 
 # Source-Hash: 9c7957ed641f6c33
 # Review: required
@@ -11733,6 +12280,16 @@ msgstr "上"
 #, fuzzy
 msgid "editor.inspector.option.transition.1rziz9e"
 msgstr "トランジション"
+
+# Source-Hash: 1ed4ad7745acaa36
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Umbrella"
+#: packages/nodes/src/i18n/definition-messages.ts
+#, fuzzy
+msgid "editor.inspector.option.umbrella.1uf4xl1"
+msgstr "傘形"
 
 # Source-Hash: 798f6822fbf3a89a
 # Review: required
@@ -18315,6 +18872,26 @@ msgstr "{diameter}\" 屋上通気口"
 msgid "editor.riserDiagramPanel.waste"
 msgstr "排水"
 
+# Source-Hash: 1279b8a97d771d90
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "A roof needs a storey in a building, so nothing was changed."
+#: packages/editor/src/lib/roof-refusal.ts
+#, fuzzy
+msgid "editor.roof.refusedNoBuilding"
+msgstr "屋根には建物内の階が必要なため、何も変更されませんでした。"
+
+# Source-Hash: 92b507a1767633cf
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "A storey above is in the way of this roof, so nothing was changed."
+#: packages/editor/src/lib/roof-refusal.ts
+#, fuzzy
+msgid "editor.roof.refusedStoreyAbove"
+msgstr "上の階がこの屋根の妨げになるため、何も変更されませんでした。"
+
 # Source-Hash: 0f8d128255bf4afa
 # Review: required
 # AI-Provider: claude-code
@@ -18424,6 +19001,56 @@ msgstr "床"
 #, fuzzy
 msgid "editor.roomHandles.typeASizeToMoveThe"
 msgstr "寸法を入力して壁を移動"
+
+# Source-Hash: 3e34ae481590865f
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Exit (/)"
+#: packages/editor/src/components/editor/room-isolation-hud.tsx
+#, fuzzy
+msgid "editor.roomIsolation.exit"
+msgstr "終了 (/)"
+
+# Source-Hash: bc4fbf9a847bec30
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Exit isolation for {roomName}"
+#: packages/editor/src/components/editor/room-isolation-hud.tsx
+#, fuzzy
+msgid "editor.roomIsolation.exitFor"
+msgstr "{roomName} の分離表示を終了"
+
+# Source-Hash: 7f9582f1bebfc048
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Exit room isolation (/ or Esc)"
+#: packages/editor/src/components/editor/room-isolation-hud.tsx
+#, fuzzy
+msgid "editor.roomIsolation.exitHint"
+msgstr "部屋の分離表示を終了 (/ または Esc)"
+
+# Source-Hash: 8dd3fc45168937ae
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Isolated"
+#: packages/editor/src/components/editor/room-isolation-hud.tsx
+#, fuzzy
+msgid "editor.roomIsolation.isolated"
+msgstr "分離表示中"
+
+# Source-Hash: 612dcd5bf06a79c4
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Room"
+#: packages/editor/src/components/editor/room-isolation-hud.tsx
+#, fuzzy
+msgid "editor.roomIsolation.unnamed"
+msgstr "部屋"
 
 # Source-Hash: 612dcd5bf06a79c4
 # Review: required
@@ -25760,6 +26387,16 @@ msgstr "+ セグメントを追加"
 msgid "node.door.panel.barHeight"
 msgstr "バーの高さ"
 
+# Source-Hash: 5211341ed18f33f6
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Center"
+#: packages/nodes/src/door/handle-place.ts
+#, fuzzy
+msgid "node.door.panel.center"
+msgstr "中央"
+
 # Source-Hash: 19043b52dbe171a3
 # Review: required
 # AI-Provider: claude-code
@@ -25895,7 +26532,7 @@ msgstr "向きを反転"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Floor guide"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.floorGuide"
 msgstr "床ガイド"
@@ -25905,7 +26542,7 @@ msgstr "床ガイド"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "None"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.floorGuideNone"
 msgstr "なし"
@@ -25915,7 +26552,7 @@ msgstr "なし"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Pins"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.floorGuidePins"
 msgstr "ガイドピン"
@@ -25925,10 +26562,20 @@ msgstr "ガイドピン"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Track"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.floorGuideTrack"
 msgstr "レール"
+
+# Source-Hash: 95cf98ae970df6a9
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Free edge"
+#: packages/nodes/src/door/handle-place.ts
+#, fuzzy
+msgid "node.door.panel.freeEdge"
+msgstr "戸先側"
 
 # Source-Hash: 53aa825a4737190a
 # Review: required
@@ -25999,6 +26646,16 @@ msgstr "曲線レバー"
 #, fuzzy
 msgid "node.door.panel.handlePlate"
 msgstr "プレート"
+
+# Source-Hash: 32c9f50bfbcd384f
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Handle side"
+#: packages/nodes/src/door/handle-place.ts
+#, fuzzy
+msgid "node.door.panel.handleSide"
+msgstr "ハンドルの側"
 
 # Source-Hash: 1a79a485d91f3f28
 # Review: required
@@ -26115,7 +26772,7 @@ msgstr "左側の袖ガラス"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Mounting"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.mounting"
 msgstr "取付"
@@ -26125,7 +26782,7 @@ msgstr "取付"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "On the face"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.mountingFace"
 msgstr "壁面付け"
@@ -26135,7 +26792,7 @@ msgstr "壁面付け"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Offset from wall"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.mountingOffset"
 msgstr "壁からの離れ"
@@ -26145,7 +26802,7 @@ msgstr "壁からの離れ"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Overlap"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.mountingOverlap"
 msgstr "重なり"
@@ -26155,7 +26812,7 @@ msgstr "重なり"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "In the reveal"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.mountingReveal"
 msgstr "開口内"
@@ -26185,7 +26842,7 @@ msgstr "開口"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Operator"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.operator"
 msgstr "駆動装置"
@@ -26195,7 +26852,7 @@ msgstr "駆動装置"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Exposed"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.operatorExposed"
 msgstr "露出"
@@ -26205,7 +26862,7 @@ msgstr "露出"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Flush"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.operatorFlush"
 msgstr "埋込"
@@ -26215,7 +26872,7 @@ msgstr "埋込"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Operator height"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.operatorHeight"
 msgstr "駆動装置の高さ"
@@ -26225,7 +26882,7 @@ msgstr "駆動装置の高さ"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Hidden"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.operatorHidden"
 msgstr "隠蔽"
@@ -26235,7 +26892,7 @@ msgstr "隠蔽"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "None"
-#: packages/nodes/src/door/inspector.ts
+#: packages/nodes/src/door/operator-fields.ts
 #, fuzzy
 msgid "node.door.panel.operatorNone"
 msgstr "なし"
@@ -26939,6 +27596,46 @@ msgstr "窓（{length}）"
 #, fuzzy
 msgid "node.dormer.panelWindowsSection.windowSummary"
 msgstr "{face, select, back {背面} left {左面} right {右面} other {正面}} · {width} × {height} m"
+
+# Source-Hash: e3902c1f87e1763c
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "A dormer needs a pitched roof under it."
+#: packages/nodes/src/dormer/placement.ts
+#, fuzzy
+msgid "node.dormer.placement.flat"
+msgstr "ドーマーには勾配屋根が必要です。"
+
+# Source-Hash: 43008995fea2419c
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "A dormer does not fit on this roof."
+#: packages/nodes/src/dormer/placement.ts
+#, fuzzy
+msgid "node.dormer.placement.noFit"
+msgstr "この屋根にはドーマーが収まりません。"
+
+# Source-Hash: 91c83819d6a5c06b
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Another dormer is in the way."
+#: packages/nodes/src/dormer/placement.ts
+#, fuzzy
+msgid "node.dormer.placement.overlap"
+msgstr "別のドーマーが妨げになっています。"
+
+# Source-Hash: c4f71e1dfe28743e
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "The dormer would run past this slope of the roof."
+#: packages/nodes/src/dormer/placement.ts
+#, fuzzy
+msgid "node.dormer.placement.tooWide"
+msgstr "ドーマーがこの屋根面からはみ出します。"
 
 # Source-Hash: b46392d2ea865760
 # Review: required
@@ -30140,6 +30837,7 @@ msgstr "パラメーターをリセット"
 # AI-Model: claude-opus-5-6
 # English: "Reset to default"
 #: packages/editor/src/components/ui/panels/authored-params.tsx
+#: packages/editor/src/components/ui/panels/room-dressing.tsx
 #, fuzzy
 msgid "node.item.authoredParams.resetToDefault"
 msgstr "既定に戻す"
@@ -33178,6 +33876,7 @@ msgstr "切り詰め版"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Conical"
+#: packages/nodes/src/dormer/parametrics.ts
 #: packages/nodes/src/roof-segment/inspector.ts
 #, fuzzy
 msgid "node.roofSegment.panel.conical"
@@ -34059,6 +34758,16 @@ msgstr "アーチ"
 msgid "node.shared.openingShape.archHeight"
 msgstr "アーチの高さ"
 
+# Source-Hash: 207a787bb31c4bc3
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Circle"
+#: packages/nodes/src/shared/opening-fields.ts
+#, fuzzy
+msgid "node.shared.openingShape.circle"
+msgstr "円形"
+
 # Source-Hash: 69f9b1f2c8f465ff
 # Review: required
 # AI-Provider: claude-code
@@ -34509,6 +35218,366 @@ msgstr "棚"
 msgid "node.site.description"
 msgstr "建物、ゾーン、敷地境界を含む最上位のコンテナ。"
 
+# Source-Hash: e5e59620f757cec2
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Alpine"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.alpine"
+msgstr "高山"
+
+# Source-Hash: 05b65242d8c48791
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Auto"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.auto"
+msgstr "自動"
+
+# Source-Hash: a1873ae574e44c7e
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Auto (where the ground falls)"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.autoDirection"
+msgstr "自動（地面が下がる方向）"
+
+# Source-Hash: 634635a2166efa2a
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "auto"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.automatic"
+msgstr "自動"
+
+# Source-Hash: 095f97b48aa63723
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Bank"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.bank"
+msgstr "土手"
+
+# Source-Hash: d707b269019821e7
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Bay / cove / fjord"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.bay"
+msgstr "湾・入り江・フィヨルド"
+
+# Source-Hash: ac5bbb66c76e27ad
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Beach"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.beach"
+msgstr "砂浜"
+
+# Source-Hash: a1975d79b8155ff1
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Bearing {degrees}°"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.bearing"
+msgstr "方位 {degrees}°"
+
+# Source-Hash: 87ade08d112e565b
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Canyon"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.canyon"
+msgstr "峡谷"
+
+# Source-Hash: 2a2d292660fb17d4
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Cliff"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.cliff"
+msgstr "崖"
+
+# Source-Hash: 7dd0526b8a643784
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Ocean coast"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.coast"
+msgstr "海岸"
+
+# Source-Hash: 4ca0e0e73229540c
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Default"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.default"
+msgstr "デフォルト"
+
+# Source-Hash: a5ee3b67d0c0c9f4
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Desert"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.desert"
+msgstr "砂漠"
+
+# Source-Hash: 48fc8c7b641cac2a
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "East"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.east"
+msgstr "東"
+
+# Source-Hash: 9cab4d4c95f63cdd
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Flat"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.flat"
+msgstr "平坦"
+
+# Source-Hash: d76749697eb2cf14
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Hills"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.hills"
+msgstr "丘陵"
+
+# Source-Hash: 020e9d907cba4ba1
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Island (sea all round)"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.island"
+msgstr "島（周囲が海）"
+
+# Source-Hash: e725f02886c1b4cb
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Lakefront"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.lake"
+msgstr "湖畔"
+
+# Source-Hash: 0013b0f9a5b5a570
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Inside lot"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.lot"
+msgstr "敷地内"
+
+# Source-Hash: 142bcb2841f423c5
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Mediterranean"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.mediterranean"
+msgstr "地中海性"
+
+# Source-Hash: 47288a19b2c56748
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Mountain"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.mountain"
+msgstr "山岳"
+
+# Source-Hash: f2953d2931e36d0c
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "None"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.none"
+msgstr "なし"
+
+# Source-Hash: f94cb8139f3bbeba
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "North"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.north"
+msgstr "北"
+
+# Source-Hash: 66382fa7cf1a0dfd
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Northeast"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.northeast"
+msgstr "北東"
+
+# Source-Hash: 9b36558b79a50eec
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Northwest"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.northwest"
+msgstr "北西"
+
+# Source-Hash: c151bebbc4507caf
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Peninsula / cape"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.peninsula"
+msgstr "半島・岬"
+
+# Source-Hash: 3c1b30adaaf24e2f
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Custom outline"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.polygon"
+msgstr "カスタム輪郭"
+
+# Source-Hash: bdaf7f5a8b7f7f85
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Real ground (address)"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.realGround"
+msgstr "実際の地形（住所）"
+
+# Source-Hash: 8fc2c4f2bc846a83
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Reset to auto"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.resetToAuto"
+msgstr "自動に戻す"
+
+# Source-Hash: c4a0c715c6492911
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "River / canal"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.river"
+msgstr "川・運河"
+
+# Source-Hash: 6e2d8dd7cad4cf79
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "South"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.south"
+msgstr "南"
+
+# Source-Hash: 6b24d6c8c5bad80e
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Southeast"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.southeast"
+msgstr "南東"
+
+# Source-Hash: 6d6713e82770b065
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Southwest"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.southwest"
+msgstr "南西"
+
+# Source-Hash: d96ce21cd1535c9b
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Temperate"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.temperate"
+msgstr "温帯"
+
+# Source-Hash: 494c50f4ed228357
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Tropical"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.tropical"
+msgstr "熱帯"
+
+# Source-Hash: 4fc5ba99effb12f6
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "West"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.environment.west"
+msgstr "西"
+
 # Source-Hash: 91f90818d42a984e
 # Review: required
 # AI-Provider: claude-code
@@ -34549,6 +35618,14 @@ msgstr "区画番号"
 msgid "node.site.panel.autoMostNorthFacingEdge"
 msgstr "自動 — 最も北向きの辺"
 
+# Source-Hash: ab2fff4b35baa59f
+# Review: required
+# English: "Biome"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.panel.biome"
+msgstr "バイオーム"
+
 # Source-Hash: bc493d7655b3e3ad
 # Review: required
 # AI-Provider: claude-code
@@ -34588,6 +35665,14 @@ msgstr "例：RS-60"
 #, fuzzy
 msgid "node.site.panel.eGTampaLdc27156"
 msgstr "例：Tampa LDC §27-156"
+
+# Source-Hash: 7cb84457d52cfe74
+# Review: required
+# English: "Environment"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.panel.environment"
+msgstr "環境"
 
 # Source-Hash: 187e11889d08a2dc
 # Review: required
@@ -34658,6 +35743,14 @@ msgstr "前面（道路側）の辺"
 #, fuzzy
 msgid "node.site.panel.historicGround"
 msgstr "過去の地盤高"
+
+# Source-Hash: 4f6989d93a47a102
+# Review: required
+# English: "Horizon"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.panel.horizonTerrain"
+msgstr "地平線"
 
 # Source-Hash: 4232218226616327
 # Review: required
@@ -34799,6 +35892,14 @@ msgstr "現在の照明と表示をこのプロジェクトの既定として保
 msgid "node.site.panel.setbacks"
 msgstr "セットバック"
 
+# Source-Hash: c481513011236930
+# Review: required
+# English: "Shoreline"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.panel.shoreStyle"
+msgstr "水際線"
+
 # Source-Hash: 9ede31abea7ad545
 # Review: required
 # AI-Provider: claude-code
@@ -34918,6 +36019,46 @@ msgstr "先に住所を入力してください。"
 #, fuzzy
 msgid "node.site.panel.useProjectLook"
 msgstr "プロジェクトの外観を使う"
+
+# Source-Hash: 0f4fad921188a737
+# Review: required
+# English: "Water side"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.panel.waterDirection"
+msgstr "水面側"
+
+# Source-Hash: 04e2fe221ac3b26e
+# Review: required
+# English: "Water"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.panel.waterGeography"
+msgstr "水"
+
+# Source-Hash: 3957d302b404abb5
+# Review: required
+# English: "Water level"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.panel.waterLevel"
+msgstr "水位"
+
+# Source-Hash: 406219bb4f441acb
+# Review: required
+# English: "Far shore"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.panel.waterReach"
+msgstr "対岸"
+
+# Source-Hash: 3a0ccd6c46877a87
+# Review: required
+# English: "Width"
+#: packages/nodes/src/site/environment-section.tsx
+#, fuzzy
+msgid "node.site.panel.waterWidth"
+msgstr "幅"
 
 # Source-Hash: a107b4d76d6972e3
 # Review: required
@@ -38842,6 +39983,7 @@ msgstr "シュー"
 # AI-Model: claude-opus-5-6
 # English: "Side A"
 #: packages/nodes/src/wall/inspector.ts
+#: packages/nodes/src/wall/trim-bounds.ts
 #, fuzzy
 msgid "node.wall.panel.sideA"
 msgstr "A面"
@@ -38852,6 +39994,7 @@ msgstr "A面"
 # AI-Model: claude-opus-5-6
 # English: "Side B"
 #: packages/nodes/src/wall/inspector.ts
+#: packages/nodes/src/wall/trim-bounds.ts
 #, fuzzy
 msgid "node.wall.panel.sideB"
 msgstr "B面"
@@ -39286,6 +40429,16 @@ msgstr "外側の面"
 msgid "node.wall.reference.right"
 msgstr "右"
 
+# Review: required
+# Source-Hash: 8758d464002c7f66
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Add stretch"
+#: packages/nodes/src/wall/trim-bounds.ts
+#, fuzzy
+msgid "node.wall.trim.addStretch"
+msgstr "区間を追加"
+
 # Source-Hash: 32d0bfee628c42a5
 # Review: required
 # AI-Provider: claude-code
@@ -39306,6 +40459,36 @@ msgstr "チェアレール"
 msgid "node.wall.trim.crown"
 msgstr "廻り縁"
 
+# Review: required
+# Source-Hash: 135874d189176d13
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "End"
+#: packages/nodes/src/wall/trim-bounds.ts
+#, fuzzy
+msgid "node.wall.trim.end"
+msgstr "終了位置"
+
+# Review: required
+# Source-Hash: 15110f0ffc1f837a
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Trim face"
+#: packages/nodes/src/wall/trim-bounds.ts
+#, fuzzy
+msgid "node.wall.trim.face"
+msgstr "モールディングの設置面"
+
+# Source-Hash: 5b8e2890176b2523
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "No stretch"
+#: packages/nodes/src/wall/trim-bounds.ts
+#, fuzzy
+msgid "node.wall.trim.noStretch"
+msgstr "区間なし"
+
 # Source-Hash: d9d55c5883a53789
 # Review: required
 # AI-Provider: claude-code
@@ -39315,6 +40498,46 @@ msgstr "廻り縁"
 #, fuzzy
 msgid "node.wall.trim.skirting"
 msgstr "幅木"
+
+# Review: required
+# Source-Hash: 0a26a1e61c825660
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Start"
+#: packages/nodes/src/wall/trim-bounds.ts
+#, fuzzy
+msgid "node.wall.trim.start"
+msgstr "開始位置"
+
+# Source-Hash: 3076ebae4a828d2c
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Stretch {number}"
+#: packages/nodes/src/wall/trim-bounds.ts
+#, fuzzy
+msgid "node.wall.trim.stretch"
+msgstr "区間 {number}"
+
+# Source-Hash: 72a3c15fcd3b743f
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "{face} · {start} – {end}"
+#: packages/nodes/src/wall/trim-bounds.ts
+#, fuzzy
+msgid "node.wall.trim.stretchSummary"
+msgstr "{face} · {start} – {end}"
+
+# Review: required
+# Source-Hash: 6971027ba43d911a
+# AI-Provider: openai
+# AI-Model: gpt-6-astra
+# English: "Whole face"
+#: packages/nodes/src/wall/trim-bounds.ts
+#, fuzzy
+msgid "node.wall.trim.wholeFace"
+msgstr "壁面全体"
 
 # Source-Hash: b1757d76048706b7
 # Review: required
@@ -39726,6 +40949,26 @@ msgstr "片開き"
 msgid "node.window.panel.sizeIsLimitedToTheWall"
 msgstr "サイズは開口枠のクリアランスを含めて壁の範囲に制限されます。"
 
+# Source-Hash: 98834490a933c3ba
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Slat angle"
+#: packages/nodes/src/window/louver-fields.ts
+#, fuzzy
+msgid "node.window.panel.slatAngle"
+msgstr "スラットの角度"
+
+# Source-Hash: c552ce4ca43c2d4e
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Slat spacing"
+#: packages/nodes/src/window/louver-fields.ts
+#, fuzzy
+msgid "node.window.panel.slatSpacing"
+msgstr "スラットの間隔"
+
 # Source-Hash: fdbb503f0941bd56
 # Review: required
 # AI-Provider: claude-code
@@ -40005,6 +41248,16 @@ msgstr "固定"
 #, fuzzy
 msgid "node.window.type.hopper"
 msgstr "内倒し窓"
+
+# Source-Hash: 5dbab04ffb086cd1
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Slatted louver"
+#: packages/nodes/src/shared/opening-labels.ts
+#, fuzzy
+msgid "node.window.type.louver"
+msgstr "スラットルーバー"
 
 # Source-Hash: 5746be19ba2a53be
 # Review: required
@@ -40573,6 +41826,26 @@ msgstr "オフ"
 msgid "viewer.common.on"
 msgstr "オン"
 
+# Source-Hash: 0145e2e184ab5fad
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Pause day and night"
+#: packages/viewer/src/ui/components/day-night-toggle.tsx
+#, fuzzy
+msgid "viewer.daylight.cycle.pause"
+msgstr "昼夜を一時停止"
+
+# Source-Hash: 1f474a95406e8412
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Play day and night"
+#: packages/viewer/src/ui/components/day-night-toggle.tsx
+#, fuzzy
+msgid "viewer.daylight.cycle.play"
+msgstr "昼夜を再生"
+
 # Source-Hash: 922fc552e352165f
 # Review: required
 # AI-Provider: claude-code
@@ -40714,6 +41987,22 @@ msgstr "半解像度のアンビエントオクルージョン"
 msgid "viewer.daylight.quality.title"
 msgstr "品質"
 
+# Source-Hash: c9a89c3c58ba180c
+# Review: required
+# English: "Ultra"
+#: packages/viewer/src/ui/components/render-settings-menu.tsx
+#, fuzzy
+msgid "viewer.daylight.quality.ultra"
+msgstr "ウルトラ"
+
+# Source-Hash: 877fceed7917b1d9
+# Review: required
+# English: "High lighting quality and sharper water reflections"
+#: packages/viewer/src/ui/components/render-settings-menu.tsx
+#, fuzzy
+msgid "viewer.daylight.quality.ultraDetail"
+msgstr "高品質の照明とより鮮明な水面反射"
+
 # Source-Hash: 5cdc78a33073e842
 # Review: required
 # AI-Provider: claude-code
@@ -40734,31 +42023,21 @@ msgstr "太陽をドラッグして時刻を設定"
 msgid "viewer.daylight.sky.close"
 msgstr "閉じる"
 
-# Source-Hash: 047f94cfff30d159
-# Review: required
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
-# English: "Cloud cover"
-#: packages/viewer/src/ui/components/sky-control.tsx
-#, fuzzy
-msgid "viewer.daylight.sky.cloudCover"
-msgstr "雲量"
-
+# English: "Weather: {current}. Change to {next}"
 # Source-Hash: 0e5d4e93c4f657d4
 # Review: required
-# AI-Provider: claude-code
-# AI-Model: claude-opus-5-6
-# English: "Cloud cover: {current}. Change to {next}"
 #: packages/viewer/src/ui/components/sky-control.tsx
 #, fuzzy
 msgid "viewer.daylight.sky.cycleWeather"
 msgstr "雲量: {current}。{next} に変更"
 
-# Source-Hash: 485715dce7741562
-# Review: required
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
-# English: "Cycle cloud cover"
+# English: "Cycle weather"
+# Source-Hash: 485715dce7741562
+# Review: required
 #: packages/viewer/src/ui/components/sky-control.tsx
 #, fuzzy
 msgid "viewer.daylight.sky.cycleWeatherTip"
@@ -40945,8 +42224,7 @@ msgstr "時間帯"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Clear"
-#: packages/viewer/src/ui/components/render-settings-menu.tsx
-#: packages/viewer/src/ui/components/sky-control.tsx
+#: packages/viewer/src/ui/lib/weather.ts
 #, fuzzy
 msgid "viewer.daylight.weather.clear"
 msgstr "快晴"
@@ -40956,8 +42234,7 @@ msgstr "快晴"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Cloudy"
-#: packages/viewer/src/ui/components/render-settings-menu.tsx
-#: packages/viewer/src/ui/components/sky-control.tsx
+#: packages/viewer/src/ui/lib/weather.ts
 #, fuzzy
 msgid "viewer.daylight.weather.cloudy"
 msgstr "くもり"
@@ -40967,8 +42244,7 @@ msgstr "くもり"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Fair"
-#: packages/viewer/src/ui/components/render-settings-menu.tsx
-#: packages/viewer/src/ui/components/sky-control.tsx
+#: packages/viewer/src/ui/lib/weather.ts
 #, fuzzy
 msgid "viewer.daylight.weather.fair"
 msgstr "晴れ"
@@ -40978,11 +42254,30 @@ msgstr "晴れ"
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-6
 # English: "Overcast"
-#: packages/viewer/src/ui/components/render-settings-menu.tsx
-#: packages/viewer/src/ui/components/sky-control.tsx
+#: packages/viewer/src/ui/lib/weather.ts
 #, fuzzy
 msgid "viewer.daylight.weather.overcast"
 msgstr "曇天"
+
+# Source-Hash: 7ea787c8e68e6270
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Rain"
+#: packages/viewer/src/ui/lib/weather.ts
+#, fuzzy
+msgid "viewer.daylight.weather.rain"
+msgstr "雨"
+
+# Source-Hash: 44659c576dcdb62e
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "Storm"
+#: packages/viewer/src/ui/lib/weather.ts
+#, fuzzy
+msgid "viewer.daylight.weather.storm"
+msgstr "嵐"
 
 # Source-Hash: a1100ef1041993bd
 # Review: required
@@ -40990,6 +42285,7 @@ msgstr "曇天"
 # AI-Model: claude-opus-5-6
 # English: "Weather"
 #: packages/viewer/src/ui/components/render-settings-menu.tsx
+#: packages/viewer/src/ui/components/sky-control.tsx
 #, fuzzy
 msgid "viewer.daylight.weather.title"
 msgstr "天気"
@@ -41330,6 +42626,26 @@ msgstr "ウォークスルー：{state}"
 #, fuzzy
 msgid "viewer.walkthrough.shutters"
 msgstr "雨戸"
+
+# Source-Hash: a547e001ef36edea
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "day and night"
+#: packages/viewer/src/ui/components/walkthrough-sky.tsx
+#, fuzzy
+msgid "viewer.walkthroughHud.sky.cycle"
+msgstr "昼夜"
+
+# Source-Hash: b079edf2f20726e2
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-opus-5-6
+# English: "weather"
+#: packages/viewer/src/ui/components/walkthrough-sky.tsx
+#, fuzzy
+msgid "viewer.walkthroughHud.sky.weather"
+msgstr "天気"
 
 # Source-Hash: d7cf5045c01b2eb9
 # Review: required

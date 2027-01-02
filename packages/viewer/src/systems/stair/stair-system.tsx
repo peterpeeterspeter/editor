@@ -17,14 +17,17 @@ import { isNativeStair } from '@pascal-app/core/schema'
 import { useFrame } from '@react-three/fiber'
 import { useEffect } from 'react'
 import * as THREE from 'three'
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { sameGeometryShape } from '../../lib/geometry-shape-hash'
 import { markLiveOverridesDirty } from '../../lib/live-override-changes'
-import { notifyNodeGeometryRebuilt } from '../geometry/geometry-rebuild-notifications'
+import {
+  bumpLegacyGeometryRevision,
+  notifyNodeGeometryRebuilt,
+} from '../geometry/geometry-rebuild-notifications'
 import {
   applyStraightStairMaterialGroups,
   createEmptyGeometry,
   generateStairSegmentGeometry,
+  mergeStairGeometries,
 } from './stair-recipe'
 
 const pendingStairUpdates = new Set<AnyNodeId>()
@@ -174,6 +177,7 @@ function updateStairSegmentGeometry(node: StairSegmentNode, mesh: THREE.Mesh) {
     return
   }
 
+  bumpLegacyGeometryRevision()
   notifyNodeGeometryRebuilt(node.id)
   mesh.geometry.dispose()
   mesh.geometry = nextGeometry
@@ -233,6 +237,7 @@ function syncStairGroupElevation(
     rotation: stairNode.rotation,
   })
   if (group.position.y !== visualPosition[1]) {
+    bumpLegacyGeometryRevision()
     notifyNodeGeometryRebuilt(stairNode.id)
     group.position.y = visualPosition[1]
   }
@@ -308,19 +313,7 @@ function updateMergedStairGeometry(
     geometries.push(geo)
   }
 
-  const merged =
-    (geometries.length ? mergeGeometries(geometries, false) : null) ?? createEmptyGeometry()
-  merged.clearGroups()
-  let vertexOffset = 0
-  for (const [index, geometry] of geometries.entries()) {
-    for (const group of geometry.groups)
-      merged.addGroup(
-        vertexOffset + group.start,
-        group.count,
-        materialOffsets[index]! + (group.materialIndex ?? 0),
-      )
-    vertexOffset += geometry.getAttribute('position').count
-  }
+  const merged = mergeStairGeometries(geometries, materialOffsets)
   const nextSlotIds = bodySegments.flatMap(() => ['treads', 'body'])
   const nextSurfaceNodeIds = bodySegments.flatMap((segment) => [segment.id, segment.id])
   const nextSegmentIds = bodySegments.flatMap((segment) => [segment.id, segment.id])
@@ -332,11 +325,6 @@ function updateMergedStairGeometry(
   mergedMesh.userData.surfaceNodeIds = nextSurfaceNodeIds
   mergedMesh.userData.segmentIds = nextSegmentIds
   replaceMeshGeometry(stairNode.id, mergedMesh, merged, metadataChanged)
-
-  // Dispose individual geometries
-  for (const geo of geometries) {
-    geo.dispose()
-  }
 }
 
 function sameStringList(a: unknown, b: readonly string[]): boolean {
@@ -356,6 +344,7 @@ function replaceMeshGeometry(
     nextGeometry.dispose()
     return
   }
+  bumpLegacyGeometryRevision()
   notifyNodeGeometryRebuilt(nodeId)
   mesh.geometry.dispose()
   mesh.geometry = nextGeometry

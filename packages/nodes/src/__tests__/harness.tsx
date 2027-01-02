@@ -37,6 +37,7 @@ import { frame, type Recipe, transformPoint } from '@pascal-app/core/procedural-
 import {
   MoveRegistryNodeTool as MoveItemTool,
   MoveRegistryNodeTool,
+  useDrawingOutline,
   useEditor,
   useInteractionScope,
   usePlacementPreview,
@@ -50,7 +51,7 @@ import {
   useViewer,
 } from '@pascal-app/viewer'
 import { Html } from '@react-three/drei'
-import { useLoader } from '@react-three/fiber'
+import { type RootStore, useLoader } from '@react-three/fiber'
 import { act, create } from '@react-three/test-renderer'
 import { type ReactElement, type ReactNode, useMemo, useRef } from 'react'
 import * as ReactDOM from 'react-dom'
@@ -250,10 +251,11 @@ export function installMountedScene(options: MountedSceneOptions = {}): MountedS
   beforeAll(() => loadLazyModules(options.nodes ?? builtinPlugin.nodes!))
 
   beforeEach(() => {
-    jest.useFakeTimers()
+    // A temporary switch to real timers must keep the frame queue installed by stubGlobals.
+    jest.useFakeTimers({ doNotFake: ['requestAnimationFrame', 'cancelAnimationFrame'] })
     modelSize = defaultSize
     animationFrames.clear()
-    const stores = [useScene, useEditor, useViewer, useInteractionScope] as const
+    const stores = [useScene, useEditor, useViewer, useDrawingOutline, useInteractionScope] as const
     const saved = stores.map((store) => store.getState())
     const restoreGlobals = stubGlobals()
     const html = stubHtml(options.html)
@@ -337,6 +339,9 @@ export async function settle(renderer: Renderer, count = 3) {
         await engine.documentCompiler!.settle(() => Promise.resolve())
         syncCompiledFrames()
       }
+      // The test renderer runs frames without moving their clock on, and work is shared out by it.
+      const { root } = (renderer.scene.instance as unknown as { __r3f: { root: RootStore } }).__r3f
+      root.getState().clock.elapsedTime += FRAME_MS / 1000
       await renderer.advanceFrames(1, FRAME_MS / 1000)
     })
     await act(async () => {
@@ -427,6 +432,7 @@ export {
   settleCompiledFrames,
   syncCompiledFrames,
 } from '../../../viewer/src/lib/compiled-frame-sync'
+export { acquireLod0Lock } from '../../../viewer/src/lib/visual-lod'
 export { snapLevelsToTruePositions } from '../../../viewer/src/systems/level/level-utils'
 
 /** Family drafts stay outside the document, including while changing hosts. */

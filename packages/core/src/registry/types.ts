@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode } from 'react'
-import type { AnimationClip, BufferGeometry, Material, Object3D, Ray } from 'three'
+import type { AnimationClip, BufferGeometry, Material, Matrix4, Object3D, Ray, Sphere } from 'three'
 import type { ZodObject, z } from 'zod'
 import type { JsonValue, PlainGeometryInput, PlainGeometryResult } from '../geometry/types'
 import type { MessageDescriptor, PascalI18n } from '../i18n'
@@ -16,12 +16,15 @@ import type { SceneMaterial, SceneMaterialId } from '../schema/scene-material'
 import type { AnyNode, AnyNodeId, Discipline, DisplayFamily, PartKey } from '../schema/types'
 import type { SurfaceProvider } from '../services/surface-hosting'
 import type { InteractiveState } from '../store/use-interactive'
+import type { AssetTiers } from './asset-tiers'
 import type { EditRule } from './edit-rules'
+import type { EnclosesCapability, FurnishesCapability, RoomProbeParticipation } from './enclosure'
 import type { HandleEditPlan, HandleList } from './handles'
 import type { HandleListInput } from './legacy-handles'
 import type { PlacementDefinition, ToolChoice } from './placement'
 import type { CloneNodesIntoOptions, Subtree } from './subtree'
 import type { SurfaceHost } from './surface-host'
+import type { ExteriorGlazingCapability, TransversalCapability } from './transversal'
 import type { WallOpeningContribution } from './wall-opening'
 
 // ─── GeometryContext ─────────────────────────────────────────────────
@@ -38,6 +41,8 @@ import type { WallOpeningContribution } from './wall-opening'
 export type GeometryContext = {
   /** Hosted dependents, independent of containment children. */
   hosted?: (hostId: AnyNodeId) => readonly AnyNode[]
+  /** Indexed kind lookup from the active scene store when a snapshot record is withheld. */
+  byKind?: (kind: AnyNode['type']) => readonly AnyNode[]
   /** Look up any node by ID. Returns undefined if the node doesn't exist. */
   resolve: <N = AnyNode>(id: AnyNodeId) => N | undefined
   /** Resolved children of this node (filters out unresolvable IDs). */
@@ -97,6 +102,13 @@ export type GeometryContext = {
   /** Read-only scene snapshot for pure floor-plan and export builders that need to
    *  inspect cross-kind spatial relationships such as connected ports or terrain. */
   sceneNodes?: Readonly<Record<AnyNodeId, AnyNode>>
+  /**
+   * The committed record `resolve` reads from, offered by the live viewport only while no live
+   * node override is active: `resolve(id)` is then `frameNodes[id]` for every node, so a builder
+   * may hand it to whole-scene reads that cache per record. Unlike `sceneNodes` it does not mark
+   * a captured build: live transforms and live terrain strokes are still the builder's to follow.
+   */
+  frameNodes?: Readonly<Record<AnyNodeId, AnyNode>>
   /**
    * Optional view state — only populated for `def.floorplan` builders. The
    * 2D floor-plan layer surfaces selection / hover here so kinds can vary
@@ -1405,6 +1417,13 @@ export type NodeDefinition<S extends NodeSchema> = {
       node: z.infer<S>,
       ctx: GeometryContext,
     ) => Promise<{ root: Object3D; release: () => void } | null>
+    /** The levels of detail of a node's model. Null, or left out, for one that is drawn whole. */
+    tiers?: (node: z.infer<S>) => AssetTiers<z.infer<S>> | null
+    /**
+     * Where a node stands, near enough to rank its load for the camera. `parent` is the world
+     * matrix of what holds it. A kind that leaves it out loads before those that say.
+     */
+    loadSphere?: (node: z.infer<S>, parent?: Matrix4) => Sphere
   }
   /** Engine-owned rendering: pure buffer builder and a host-side dependency resolver. */
   compiledGeometry?: {
@@ -1824,6 +1843,27 @@ export type NodeDefinition<S extends NodeSchema> = {
    * custom React component mounted alongside.
    */
   handles?: HandleListInput<z.infer<S>>
+
+  /**
+   * What one node of this kind costs the frame, read by verify_scene's `geometryBudget`
+   * (`agent-operations/geometry-perf-checks.ts`). Pure: no React, no Three.js, no scene reads
+   * beyond `ctx.nodes`. `drawsEstimate` is an uncalibrated pre-batching estimate (meshes ×
+   * material groups) and only ranks kinds; it never gates.
+   */
+  perfCost?: (node: z.infer<S>, ctx: NodePerfCostContext) => NodePerfCost
+}
+
+export type NodePerfCostContext = { nodes: Readonly<Record<string, AnyNode>> }
+
+export type NodePerfCost = {
+  /** Draw calls the node issues before scene batching, estimated (meshes × material groups). */
+  drawsEstimate: number
+  /** Lights the node adds to the scene. */
+  lights: number
+  /** Of `lights`, those that render a shadow map. */
+  shadowLights: number
+  /** Planar water surfaces (each a mirrored reflection pass). */
+  waterSurfaces: number
 }
 
 export type NodeCategory = 'site' | 'structure' | 'furnish' | 'analysis' | 'utility'
@@ -1973,7 +2013,10 @@ export type AssetRef = {
 export type SystemContribution = {
   module: () => Promise<{ default: ComponentType<{ sceneApi: SceneApi }> }>
   priority?: number
-  /** Presentation-only systems leave dirty marks to the normal placement system. */
+  /**
+   * Whether this system clears the dirty marks of its kind (default `true`). Presentation-only and
+   * store-sync systems set `false`, so the normal placement system clears the first mark.
+   */
   consumesDirty?: boolean
 }
 
@@ -2155,6 +2198,43 @@ export type Capabilities = {
    * `outline` and `heightAt`. See `RoofsCapability`.
    */
   roofs?: RoofsCapability
+  /**
+   * What a node is in the shell of its storey: a floor, a ceiling, a room, a side, an opening or a
+   * roof. The viewer adds these up to know which rooms can be seen from outside, and leaves out the
+   * draws of the furniture in the others. See `EnclosureContribution`.
+   */
+  encloses?: EnclosesCapability
+  /**
+   * The kind stands in rooms and is no part of the building, so it is not drawn while nothing of
+   * its room shows. Declare it only where a missing one is never seen: an undeclared kind is
+   * always drawn. A function says more of each piece: how big it is, and how it stands there. See
+   * `Furnishing`.
+   */
+  furnishes?: FurnishesCapability
+  /**
+   * How edits and dirty state on this kind interact with enclosed indoor daylight room probes
+   * (`'ignore'` for exterior/landscape/reference kinds, `'exterior-build'` for async exterior
+   * builders that pause probe capture without resetting rooms). Omitted participates normally.
+   */
+  roomProbes?: RoomProbeParticipation
+  /**
+   * Non-shadow-casting architectural detail meshes of this kind (trims, hardware, glazing bars,
+   * capitals) may be pooled for distance culling on linked storeys. Undeclared kinds are always
+   * drawn.
+   */
+  cullableDetail?: true
+  /**
+   * Vertical span and storey-presentation rules for nodes that cross multiple levels (e.g.
+   * multi-storey facades, shafts, elevators). The level presentation system queries this instead
+   * of switching on built-in kinds so plugins participate in clipping, storey slicing and captures.
+   */
+  transversal?: TransversalCapability
+  /**
+   * Architectural exterior glazing role (`'facade'` or `'envelope'`) for daylight opening-glass
+   * treatment. Kinds declaring `transversal` with `unclippedRole: 'envelope'` automatically qualify
+   * as `'envelope'` unless they declare `exteriorGlazing` directly.
+   */
+  exteriorGlazing?: ExteriorGlazingCapability
   /**
    * Kind cuts a hole in the ceiling surface it is attached to (e.g. recessed
    * downlights). The viewer's `CeilingSystem` calls this for each child of a
@@ -3077,6 +3157,14 @@ export type BatchableConfig = {
   batchKey?: (node: AnyNode, meshIndex: number) => string
   /** Joins wait until wall rebuilds and wall drags on the node's level have settled. */
   waitsForWalls?: boolean
+  /**
+   * The kind draws static React parts of its own but tells nobody when they change (a plugin's
+   * renderer, with a material and a geometry per mesh). Parts that look the same then share a batch
+   * whatever instance each mounted, and the node's root and parts are read back while it is
+   * batched: whatever changed with no edit draws itself again. Not for a kind that moves its parts
+   * each frame (a `system`), whose nodes would join only to leave.
+   */
+  watched?: boolean
 }
 
 /**

@@ -1,6 +1,7 @@
 import {
   type AnyNodeId,
   coreDefinitions,
+  type DoorNode as DoorNodeType,
   doorWallOpening,
   getWallThickness,
   isNativeDoor,
@@ -12,7 +13,7 @@ import { NEW_DOOR_FRAME_THICKNESS } from '@pascal-app/core/building'
 import type { JsonValue } from '@pascal-app/core/geometry'
 import { openingFrame } from '@pascal-app/core/procedural-items'
 import { FAMILY_VERSIONS } from '@pascal-app/core/scene-migrations'
-import type { WallCompilerHooks } from '@pascal-app/viewer'
+import type { ViewerContribution, WallCompilerHooks } from '@pascal-app/viewer'
 import { normalizeDoorNodeForRender } from '@pascal-app/viewer/geometry'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { createGeometryWorker } from '../shared/geometry-worker'
@@ -30,6 +31,25 @@ import {
   resolveDoorGeometryDependenciesForNodes,
 } from './plain-geometry'
 import { DoorNode } from './schema'
+
+/**
+ * What a door draws (verify_scene geometryBudget, uncalibrated and report-only): a scripted one its
+ * compiled meshes and lights; a modelled one its frame and leaf, plus glazed segments and handle.
+ */
+function doorPerfCost(node: DoorNodeType) {
+  const manifest = node.source?.manifest
+  if (manifest) {
+    return {
+      drawsEstimate: manifest.stats?.meshes ?? (manifest.parts.length || 1),
+      lights: manifest.lights.length,
+      shadowLights: manifest.lights.filter((light) => light.shadows === true).length,
+      waterSurfaces: 0,
+    }
+  }
+  const drawsEstimate =
+    2 + (node.segments.some((segment) => segment.type === 'glass') ? 1 : 0) + (node.handle ? 1 : 0)
+  return { drawsEstimate, lights: 0, shadowLights: 0, waterSurfaces: 0 }
+}
 
 // A native door translated along a straight wall cannot change contacts
 // outside this strip. Cover the entire wall (including both cuts) and the
@@ -79,10 +99,13 @@ export const doorRenderDefinition: NodeRenderDefinition<typeof DoorNode> & {
   compiledGeometry: { wall: WallCompilerHooks }
 } = {
   kind: 'door',
-  extensions: { 'pascal:viewer': { family: 'openings' } },
+  extensions: {
+    'pascal:viewer': { family: 'openings', opens: true } satisfies ViewerContribution,
+  },
   elementBase: true,
   schemaVersion: FAMILY_VERSIONS['door'],
   schema: DoorNode,
+  perfCost: doorPerfCost,
   frame: openingFrame,
   wallOpening: doorWallOpening,
   walkCollisionStrip,

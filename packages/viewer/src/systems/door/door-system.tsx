@@ -23,7 +23,10 @@ import { registerMaterialCacheCleanup } from '../../lib/materials'
 import { type PlainGeometryAppearance, plainGeometryToObject3D } from '../../lib/plain-geometry'
 import { settleScriptedOpening } from '../../lib/scripted-opening'
 import useViewer from '../../store/use-viewer'
-import { getOpeningCutoutProxyDepth } from '../wall/opening-cutout-geometry'
+import {
+  buildOpeningCutoutGeometry,
+  getOpeningCutoutProxyDepth,
+} from '../wall/opening-cutout-geometry'
 import {
   buildPlainDoorGeometry,
   createArchShape,
@@ -188,6 +191,8 @@ export function updateDoorMesh(
     mesh.userData.__doorHitboxKey = hitboxKey
   }
   mesh.material = hitboxMaterial
+  mesh.castShadow = mesh.receiveShadow = false
+  mesh.userData.shadowBoundsSource = false
 
   // Sync transform from node (React may lag behind the system by a frame during drag)
   const placement =
@@ -290,6 +295,7 @@ function syncDoorCutout(node: DoorNode, mesh: THREE.Mesh) {
   if (!cutout) {
     cutout = new THREE.Mesh()
     cutout.name = 'cutout'
+    cutout.userData.shadowBoundsSource = false
     // The cutout (invisible) is proud of the wall on both faces, so it wins the
     // scene raycast over the wall in front of the recessed door body — making it
     // the selection AND paint hit target for the whole opening. The paint
@@ -354,6 +360,13 @@ function syncDoorCutout(node: DoorNode, mesh: THREE.Mesh) {
         },
       )
       cutout.geometry.translate(0, 0, -depth / 2)
+    } else if (openingShape === 'circle') {
+      cutout.geometry = buildOpeningCutoutGeometry(
+        node,
+        { left: -width / 2, right: width / 2, bottom: -height / 2, top: height / 2 },
+        depth,
+        0,
+      )
     } else {
       cutout.geometry = new THREE.BoxGeometry(width, height, depth)
     }

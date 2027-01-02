@@ -5,7 +5,7 @@
 Canonical field names and their meanings. Status describes the current schema: adopted,
 kept with a reason, to-fix with a reason, or to-add when the proposed field does not exist yet.
 
-Rows: 165 (142 adopted, 18 kept, 5 to-fix, 0 to-add).
+Rows: 170 (147 adopted, 18 kept, 5 to-fix, 0 to-add).
 
 The gate covers every direct field of BaseNode, ElementBaseShape, ElementTypeNode, SiteNode,
 BuildingNode, LevelNode, StructuralGridNode, ZoneNode and UnitNode. Inherited BaseNode fields
@@ -127,6 +127,10 @@ Regenerate with `bun scripts/generate-vocabulary.ts`; check with
 | Group of rooms | unit | spatial | IfcZone |  |  | to-fix | Unit groups reference room zones and export as IfcZone, unlike the room node named zone (packages/ifc-converter/src/export/scene-to-ifc.ts:2820). |
 | Site boundary | site.polygon | spatial |  |  |  | adopted |  |
 | Sculpted site ground | site.terrain | spatial |  |  |  | adopted |  |
+| Site water | site.water | spatial |  |  |  | adopted |  |
+| Site water bodies | site.waters | spatial |  |  |  | adopted |  |
+| Site environment | site.environment | spatial |  |  |  | adopted |  |
+| Site surrounding buildings | site.surroundingBuildings | spatial |  |  |  | adopted |  |
 | Site ground visibility | site.showGround | spatial |  |  |  | adopted |  |
 | Saved site rendering defaults | site.presentation | spatial |  |  |  | adopted |  |
 | Site civic address | site.address | spatial |  |  |  | adopted |  |
@@ -151,6 +155,7 @@ Regenerate with `bun scripts/generate-vocabulary.ts`; check with
 | Storey hierarchy children | level.children | spatial |  |  |  | adopted |  |
 | Storey order | level.level | spatial |  |  | Story index | adopted |  |
 | Storey floor-to-floor height | level.height | spatial |  |  | Height to next | adopted |  |
+| Linked storey | level.instanceOf | spatial |  |  |  | adopted |  |
 | Storey stack offset | level.baseElevation | spatial |  | Elevation | Elevation | kept | An additive Y offset above the computed stack, not an absolute elevation; changing storey height lifts the storeys above (packages/core/src/schema/nodes/level.ts:88). |
 | Grid axis start | structural-grid.start | spatial |  |  |  | adopted |  |
 | Grid axis end | structural-grid.end | spatial |  |  |  | adopted |  |

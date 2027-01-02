@@ -8,13 +8,14 @@ import {
   highestWallTop,
   isNativeWall,
   isRailingWall,
+  resolveWallExteriorSide,
   type WallNode as WallNodeType,
   wallDraftFields,
 } from '@pascal-app/core'
 import type { JsonValue } from '@pascal-app/core/geometry'
 import { wallFrame } from '@pascal-app/core/procedural-items'
 import { FAMILY_VERSIONS } from '@pascal-app/core/scene-migrations'
-import type { WallCompilerHooks } from '@pascal-app/viewer'
+import type { ViewerContribution, WallCompilerHooks } from '@pascal-app/viewer'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { createGeometryWorker } from '../shared/geometry-worker'
 import { readScriptAsset } from '../wall/script-assets'
@@ -47,11 +48,24 @@ export const wallRenderDefinition: NodeRenderDefinition<typeof WallNode> & {
   extensions: {
     'pascal:viewer': {
       family: 'walls',
-    },
+      albedoSide: (node) => {
+        if (!isNativeWall(node)) return undefined
+        const side = resolveWallExteriorSide(node)
+        return side ? -side : 0
+      },
+    } satisfies ViewerContribution,
   },
   elementBase: true,
   schemaVersion: FAMILY_VERSIONS['wall'],
   schema: WallNode,
+  // Uncalibrated, report-only (verify_scene geometryBudget): a standard wall is its faces and its
+  // cap; a curtain wall its frame, glazing and spandrels; a railing its posts, infill and cap.
+  perfCost: (node) => ({
+    drawsEstimate: node.wallType === 'curtain' || isRailingWall(node) ? 3 : 2,
+    lights: 0,
+    shadowLights: 0,
+    waterSurfaces: 0,
+  }),
   frame: wallFrame,
   category: 'structure',
   surfaceRole: 'wall',
