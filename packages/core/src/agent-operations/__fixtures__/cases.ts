@@ -984,9 +984,14 @@ export const AGENT_TOOL_CASES: readonly AgentToolCase[] = [
       check: (_, nodes) => {
         const painted = Object.values(nodes).filter(n => 'slots' in n && n.slots?.a === 'library:preset-navy')
         const copy = painted[0]
-        if (painted.length !== 1 || copy?.type !== 'wall' || !('start' in copy) || copy.start[1] !== 9) return ['Expected only the translated wall to be navy']
-        const hosted = Object.values(nodes).filter(n => 'wallId' in n && n.wallId === copy.id && n.parentId === copy.id)
-        return hosted.map(n=>n.type).sort().join(',') === 'door,window' ? [] : ['Lost a hosted opening']
+        if (
+          painted.length !== 1 || !copy || !('start' in copy) ||
+          !Array.isArray(copy.start) || copy.start[1] !== 9
+        ) return ['Expected only the translated wall to be navy']
+        const hosted = Object.values(nodes).filter(
+          (n) => 'wallId' in n && n.wallId === copy.id && n.parentId === copy.id,
+        )
+        return hosted.map((n) => n.type).sort().join(',') === 'door,window' ? [] : ['Lost a hosted opening']
       },
     },
   },
